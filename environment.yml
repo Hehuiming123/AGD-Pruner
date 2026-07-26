@@ -1,0 +1,19 @@
+name: agd-pruner
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - scipy
+  - pillow
+  - matplotlib
+  - tqdm
+  - pyyaml
+  - pip:
+      - torch>=2.2
+      - einops>=0.7
+      - safetensors>=0.4
+      - -e .

@@ -1,0 +1,14 @@
+[project]
+name = "agd-pruner"
+version = "0.1.0"
+description = "Action-Gradient-Distilled visual token pruning for VLA policies."
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "torch",
+  "tqdm",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agd_core*", "agd_openvla_oft*", "agd_pi05*", "agd_cogact*"]

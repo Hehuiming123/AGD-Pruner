@@ -1,0 +1,282 @@
+# AGD-Pruner
+
+AGD-Pruner is a release of **Action-Gradient-Distilled Pruning** for Vision-Language-Action policies. The repository follows an official-code-plus method-patch layout: each backbone folder contains the corresponding official project code, our AGD-Pruner implementation, launch scripts, and one released 10K-frame ranker checkpoint.
+
+![AGD-Pruner framework](figures/framework.jpg)
+
+## Layout
+
+```text
+AGD-Pruner/
+  openvla-oft/          # official OpenVLA-OFT code + AGD-Pruner patch
+  pi/                   # official OpenPI code + AGD-Pruner patch
+  cogact/               # official CogACT code + AGD-Pruner patch
+  agd_core/             # shared clean reference implementation
+  figures/              # framework, masks, and qualitative examples
+  requirements/         # base and optional dependency lists
+  scripts/              # environment and release-check scripts
+  docs/                 # compact result notes
+  weights/              # mirrored ranker checkpoints
+  Code and Data Supplement/
+                        # core AGD code only, no weights or data
+```
+
+Backbone-local AGD code is placed in:
+
+```text
+openvla-oft/agd_pruner/
+pi/agd_pruner/
+cogact/agd_pruner/
+```
+
+Each folder contains:
+
+```text
+agd_core/               # labels, sensitivity fusion, ranker, selector
+<backbone_adapter>/     # backbone-specific adapter and pruned eval entry
+implementation_*/       # experiment implementation used for the paper
+weights/ranker_10k.pt   # lightweight ranker only, no base VLA weights
+```
+
+## Official Code Sources
+
+The official backbone code is cloned from:
+
+| Backbone | Official Repository |
+| --- | --- |
+| OpenVLA-OFT | `https://github.com/moojink/openvla-oft` |
+| PI0.5 / OpenPI | `https://github.com/Physical-Intelligence/openpi.git` |
+| CogACT | `https://github.com/microsoft/CogACT` |
+
+The official repositories are included as code bases for reproduction. Large VLA checkpoints, datasets, simulator assets, logs, and generated labels are not included.
+
+## Official Weight Download Paths
+
+Download the base VLA checkpoints from their official public releases and place them under repository-relative folders. The paths below are examples used by the AGD launch scripts; they can be changed through the script arguments.
+
+**OpenVLA-OFT**
+
+Official OpenVLA-OFT LIBERO checkpoints are hosted on Hugging Face:
+
+```text
+https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-spatial
+https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-object
+https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-goal
+https://huggingface.co/moojink/openvla-7b-oft-finetuned-libero-10
+```
+
+Example:
+
+```bash
+huggingface-cli download moojink/openvla-7b-oft-finetuned-libero-10 \
+  --local-dir openvla-oft/checkpoints/openvla_oft/libero_10
+```
+
+**PI0.5 / OpenPI**
+
+Official OpenPI checkpoints are released through the OpenPI asset bucket:
+
+```text
+gs://openpi-assets/checkpoints/pi05_libero
+gs://openpi-assets/checkpoints/pi05_droid
+gs://openpi-assets/checkpoints/pi05_base
+```
+
+OpenPI can download these assets through its own `download.maybe_download` utility. Alternatively, copy them manually:
+
+```bash
+gsutil -m cp -r gs://openpi-assets/checkpoints/pi05_libero \
+  pi/checkpoints/pi05_libero
+```
+
+**CogACT**
+
+The public CogACT checkpoint used for SIMPLER-style evaluation is hosted on Hugging Face:
+
+```text
+https://huggingface.co/CogACT/CogACT-Base
+```
+
+Example:
+
+```bash
+huggingface-cli download CogACT/CogACT-Base \
+  --local-dir cogact/checkpoints/CogACT-Base
+```
+
+## Environment
+
+Create a base AGD-Pruner environment:
+
+```bash
+cd AGD-Pruner
+bash scripts/setup_env.sh
+```
+
+Install optional backbone-side dependencies when needed:
+
+```bash
+WITH_BACKBONE=openvla_oft bash scripts/setup_env.sh agd-openvla
+WITH_BACKBONE=pi05 bash scripts/setup_env.sh agd-pi05
+WITH_BACKBONE=cogact bash scripts/setup_env.sh agd-cogact
+```
+
+You can also use the conda environment file:
+
+```bash
+conda env create -f environment.yml
+conda activate agd-pruner
+```
+
+For full benchmark evaluation, follow the official installation instructions in each backbone folder as well. The AGD scripts use repository-relative paths and do not require private absolute paths.
+
+## Checkpoints and Datasets
+
+Place downloaded assets under each backbone folder using relative paths.
+
+**OpenVLA-OFT**
+
+```text
+openvla-oft/checkpoints/openvla_oft/
+openvla-oft/data/modified_libero_rlds/
+```
+
+Useful public entries:
+
+```text
+moojink/openvla-7b-oft-finetuned-libero-spatial
+moojink/openvla-7b-oft-finetuned-libero-object
+moojink/openvla-7b-oft-finetuned-libero-goal
+moojink/openvla-7b-oft-finetuned-libero-10
+https://huggingface.co/datasets/openvla/modified_libero_rlds
+```
+
+**PI0.5 / OpenPI**
+
+```text
+pi/checkpoints/pi05_libero/
+pi/data/modified_libero_lerobot/
+```
+
+Useful public entries:
+
+```text
+gs://openpi-assets/checkpoints/pi05_libero
+gs://openpi-assets/checkpoints/pi05_droid
+gs://openpi-assets/checkpoints/pi05_base
+```
+
+**CogACT**
+
+```text
+cogact/checkpoints/CogACT-Base/
+cogact/data/fractal20220817_data/
+```
+
+Useful public entry:
+
+```text
+https://huggingface.co/CogACT/CogACT-Base
+```
+
+## Offline Label Generation
+
+AGD-Pruner freezes the VLA policy and computes two token-level sensitivity signals on sampled demonstration frames:
+
+```text
+Self-Action Sensitivity      || d L_self / d z_i ||_2
+Expert-Residual Sensitivity  || d L_res  / d z_i ||_2
+Fused Label                  RN(self) + alpha * RN(residual)
+```
+
+Generate labels:
+
+```bash
+cd openvla-oft
+bash scripts/agd_pruner/generate_labels.sh
+
+cd ../pi
+bash scripts/agd_pruner/generate_labels.sh
+
+cd ../cogact
+bash scripts/agd_pruner/generate_labels.sh
+```
+
+Defaults use 10K uniformly sampled frames and `alpha=1.0`. Override paths or frame counts with environment variables, for example:
+
+```bash
+NUM_FRAMES=10000 DATA_ROOT=data/modified_libero_rlds \
+CHECKPOINT=checkpoints/openvla_oft/libero_all \
+bash scripts/agd_pruner/generate_labels.sh
+```
+
+## Ranker Training
+
+Train the lightweight ranker:
+
+```bash
+cd openvla-oft && bash scripts/agd_pruner/train_ranker.sh
+cd ../pi      && bash scripts/agd_pruner/train_ranker.sh
+cd ../cogact  && bash scripts/agd_pruner/train_ranker.sh
+```
+
+The default ranker is a 3-layer MLP. It uses token features, 2D position, camera id, language feature, and robot state. It is trained with pairwise ranking loss, because inference uses Top-K token ordering rather than absolute score regression.
+
+Released 10K rankers are also embedded:
+
+```text
+openvla-oft/agd_pruner/weights/ranker_10k.pt
+pi/agd_pruner/weights/ranker_10k.pt
+cogact/agd_pruner/weights/ranker_10k.pt
+```
+
+## Pruned Inference
+
+Run the default 70% pruning setting:
+
+```bash
+cd openvla-oft
+PRUNE_RATE=0.70 bash scripts/agd_pruner/run_pruned_eval.sh
+
+cd ../pi
+PRUNE_RATE=0.70 bash scripts/agd_pruner/run_pruned_eval.sh
+
+cd ../cogact
+PRUNE_RATE=0.70 bash scripts/agd_pruner/run_pruned_eval.sh
+```
+
+For multi-view backbones, inference applies:
+
+1. ranker prediction,
+2. spatial redundancy reduction,
+3. view-adaptive allocation,
+4. physical token gathering.
+
+For CogACT, which uses a single RGB view, view-adaptive allocation is omitted.
+
+For PI0.5, retained prefix tokens keep their original prefix position ids, and action/suffix tokens keep the full unpruned prefix offset. This preserves RoPE coordinates while still shortening the physical prefix and KV computation.
+
+## Results Snapshot
+
+| Setting | Retention | Success | Latency | Speedup |
+| --- | ---: | ---: | ---: | ---: |
+| OpenVLA-OFT on LIBERO | 30% tokens | 95.2% | 130.4 ms | 1.56x |
+| PI0.5 on LIBERO | 30% tokens | 96.2% | 105.8 ms | 1.30x |
+| CogACT VM on SIMPLER | 30% tokens | 81.4% | 133.9 ms | 1.30x |
+| CogACT VA on SIMPLER | 30% tokens | 63.0% | 127.0 ms | 1.32x |
+
+Qualitative examples:
+
+![OpenVLA-OFT masks](figures/openvla_oft_masks.jpg)
+![PI0.5 masks](figures/pi05_masks.jpg)
+![CogACT masks](figures/cogact_masks.jpg)
+
+## Backbone-Specific Notes
+
+Detailed instructions are provided in:
+
+```text
+openvla-oft/AGD_PRUNER.md
+pi/AGD_PRUNER.md
+cogact/AGD_PRUNER.md
+```

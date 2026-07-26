@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+.venv/
+env/
+venv/
+*.egg-info/
+outputs/
+data/
+checkpoints/
+logs/
+*.log
+
+# Keep only the released lightweight ranker checkpoints.
+weights/*.tmp
+weights/*.bak

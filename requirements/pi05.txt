@@ -1,0 +1,7 @@
+# Adapter-side dependencies commonly needed by PI0.5/OpenPI-style backbones.
+# For GPU-enabled JAX, follow the official JAX installation command that matches
+# your CUDA driver, then install this file.
+jax>=0.4.28
+flax>=0.8
+orbax-checkpoint>=0.5
+sentencepiece>=0.2

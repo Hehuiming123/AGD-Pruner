@@ -1,0 +1,7 @@
+# Adapter-side dependencies commonly needed by OpenVLA-OFT-style backbones.
+# Install the official backbone repository and its exact requirements separately
+# when reproducing full policy evaluation.
+transformers>=4.40
+accelerate>=0.30
+datasets>=2.18
+sentencepiece>=0.2

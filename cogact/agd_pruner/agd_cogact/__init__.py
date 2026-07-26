@@ -1,0 +1,1 @@
+"""CogACT AGD adapter package."""

@@ -1,0 +1,6 @@
+# Adapter-side dependencies commonly needed by CogACT/SIMPLER-style evaluation.
+# The exact simulator and dataset versions should follow the official benchmark.
+transformers>=4.40
+tensorflow>=2.15
+tensorflow-datasets>=4.9
+opencv-python>=4.8
