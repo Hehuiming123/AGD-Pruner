@@ -2,7 +2,7 @@
 
 AGD-Pruner is a release of **Action-Gradient-Distilled Pruning** for Vision-Language-Action policies. The repository follows an official-code-plus method-patch layout: each backbone folder contains the corresponding official project code, our AGD-Pruner implementation, launch scripts, and one released 10K-frame ranker checkpoint.
 
-![AGD-Pruner framework](figures/framework.jpg)
+<p align="center"><a href="figures/framework.jpg"><img src="figures/framework.jpg" alt="AGD-Pruner framework" width="760"></a></p>
 
 ## Layout
 
@@ -265,11 +265,13 @@ For PI0.5, retained prefix tokens keep their original prefix position ids, and a
 | CogACT VM on SIMPLER | 30% tokens | 81.4% | 133.9 ms | 1.30x |
 | CogACT VA on SIMPLER | 30% tokens | 63.0% | 127.0 ms | 1.32x |
 
-Qualitative examples:
+Qualitative examples are shown as compact previews. Click any image to inspect the full-resolution version.
 
-![OpenVLA-OFT masks](figures/openvla_oft_masks.jpg)
-![PI0.5 masks](figures/pi05_masks.jpg)
-![CogACT masks](figures/cogact_masks.jpg)
+<p align="center"><a href="figures/openvla_oft_masks.jpg"><img src="figures/openvla_oft_masks.jpg" alt="OpenVLA-OFT masks" width="620"></a></p>
+
+<p align="center"><a href="figures/pi05_masks.jpg"><img src="figures/pi05_masks.jpg" alt="PI0.5 masks" width="620"></a></p>
+
+<p align="center"><a href="figures/cogact_masks.jpg"><img src="figures/cogact_masks.jpg" alt="CogACT masks" width="620"></a></p>
 
 ## Backbone-Specific Notes
 
