@@ -2,7 +2,7 @@
 
 AGD-Pruner is a release of **Action-Gradient-Distilled Pruning** for Vision-Language-Action policies. The repository follows an official-code-plus method-patch layout: each backbone folder contains the corresponding official project code, our AGD-Pruner implementation, launch scripts, and one released 10K-frame ranker checkpoint.
 
-<p align="center"><a href="figures/framework.jpg"><img src="figures/framework.jpg" alt="AGD-Pruner framework" width="760"></a></p>
+<p align="left"><a href="figures/framework.jpg"><img src="figures/framework.jpg" alt="AGD-Pruner framework" width="860"></a></p>
 
 ## Layout
 
@@ -264,14 +264,72 @@ For PI0.5, retained prefix tokens keep their original prefix position ids, and a
 | PI0.5 on LIBERO | 30% tokens | 96.2% | 105.8 ms | 1.30x |
 | CogACT VM on SIMPLER | 30% tokens | 81.4% | 133.9 ms | 1.30x |
 | CogACT VA on SIMPLER | 30% tokens | 63.0% | 127.0 ms | 1.32x |
+| Real Franka robot | 30% tokens | baseline-level | 329.3 ms | 1.35x |
+
+For the real Franka robot, latency is measured as server-side model compute time, excluding network communication and robot execution. AGD-Pruner reduces the unpruned latency from 444.6 ms to 329.3 ms at 70% visual-token pruning, while maintaining comparable task performance across four tabletop tasks.
+
+## Demo Videos
+
+The GIF previews below show pruned rollout demos. Click any preview to open the corresponding MP4.
+
+### LIBERO Task Suites
+
+<table>
+  <tr>
+    <th>LIBERO Spatial</th>
+    <th>LIBERO Object</th>
+    <th>LIBERO Goal</th>
+    <th>LIBERO 10</th>
+  </tr>
+  <tr>
+    <td><a href="demo_videos/libero/LIBERO%20Spatial.mp4"><img src="demo_videos/libero/LIBERO%20Spatial.gif" alt="LIBERO Spatial" width="280"></a></td>
+    <td><a href="demo_videos/libero/LIBERO%20Object.mp4"><img src="demo_videos/libero/LIBERO%20Object.gif" alt="LIBERO Object" width="280"></a></td>
+    <td><a href="demo_videos/libero/LIBERO%20Goal.mp4"><img src="demo_videos/libero/LIBERO%20Goal.gif" alt="LIBERO Goal" width="280"></a></td>
+    <td><a href="demo_videos/libero/LIBERO%2010.mp4"><img src="demo_videos/libero/LIBERO%2010.gif" alt="LIBERO 10" width="280"></a></td>
+  </tr>
+</table>
+
+### SIMPLER Tasks
+
+<table>
+  <tr>
+    <th>Pick Coke Can</th>
+    <th>Move Near</th>
+    <th>Open Close Drawer</th>
+    <th>Open Top Drawer and Place Apple</th>
+  </tr>
+  <tr>
+    <td><a href="demo_videos/simpler/Pick%20Coke%20Can.mp4"><img src="demo_videos/simpler/Pick%20Coke%20Can.gif" alt="Pick Coke Can" width="280"></a></td>
+    <td><a href="demo_videos/simpler/Move%20Near.mp4"><img src="demo_videos/simpler/Move%20Near.gif" alt="Move Near" width="280"></a></td>
+    <td><a href="demo_videos/simpler/Open%20Close%20Drawer.mp4"><img src="demo_videos/simpler/Open%20Close%20Drawer.gif" alt="Open Close Drawer" width="280"></a></td>
+    <td><a href="demo_videos/simpler/Open%20Top%20Drawer%20and%20Place%20Apple.mp4"><img src="demo_videos/simpler/Open%20Top%20Drawer%20and%20Place%20Apple.gif" alt="Open Top Drawer and Place Apple" width="280"></a></td>
+  </tr>
+</table>
+
+### Franka Tasks
+
+<table>
+  <tr>
+    <th>Clear green set</th>
+    <th>Put banana in blue bowl</th>
+    <th>Place blue bowl on blue plate</th>
+    <th>Place blue cup on blue plate</th>
+  </tr>
+  <tr>
+    <td><a href="demo_videos/franka/Clear%20green%20set.mp4"><img src="demo_videos/franka/Clear%20green%20set.gif" alt="Clear green set" width="300"></a></td>
+    <td><a href="demo_videos/franka/Put%20banana%20in%20blue%20bowl.mp4"><img src="demo_videos/franka/Put%20banana%20in%20blue%20bowl.gif" alt="Put banana in blue bowl" width="300"></a></td>
+    <td><a href="demo_videos/franka/Place%20blue%20bowl%20on%20blue%20plate.mp4"><img src="demo_videos/franka/Place%20blue%20bowl%20on%20blue%20plate.gif" alt="Place blue bowl on blue plate" width="300"></a></td>
+    <td><a href="demo_videos/franka/Place%20blue%20cup%20on%20blue%20plate.mp4"><img src="demo_videos/franka/Place%20blue%20cup%20on%20blue%20plate.gif" alt="Place blue cup on blue plate" width="300"></a></td>
+  </tr>
+</table>
 
 Qualitative examples are shown as compact previews. Click any image to inspect the full-resolution version.
 
-<p align="center"><a href="figures/openvla_oft_masks.jpg"><img src="figures/openvla_oft_masks.jpg" alt="OpenVLA-OFT masks" width="620"></a></p>
+<p align="left"><a href="figures/openvla_oft_masks.jpg"><img src="figures/openvla_oft_masks.jpg" alt="OpenVLA-OFT masks" width="620"></a></p>
 
-<p align="center"><a href="figures/pi05_masks.jpg"><img src="figures/pi05_masks.jpg" alt="PI0.5 masks" width="620"></a></p>
+<p align="left"><a href="figures/pi05_masks.jpg"><img src="figures/pi05_masks.jpg" alt="PI0.5 masks" width="620"></a></p>
 
-<p align="center"><a href="figures/cogact_masks.jpg"><img src="figures/cogact_masks.jpg" alt="CogACT masks" width="620"></a></p>
+<p align="left"><a href="figures/cogact_masks.jpg"><img src="figures/cogact_masks.jpg" alt="CogACT masks" width="620"></a></p>
 
 ## Backbone-Specific Notes
 
