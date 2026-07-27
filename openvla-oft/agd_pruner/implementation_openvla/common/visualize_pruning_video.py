@@ -91,7 +91,7 @@ def draw_token_overlay(
         y0 = int(round(y * h / gh))
         y1 = int(round((y + 1) * h / gh))
         if not kept[idx]:
-            # Red/orange occlusion for pruned tokens; intensity tracks teacher score.
+            # Red/orange occlusion for pruned tokens; intensity tracks fused label.
             color = np.array([255, 45 + int(100 * sn[idx]), 35], dtype=np.uint8)
             overlay[y0:y1, x0:x1] = (
                 0.55 * overlay[y0:y1, x0:x1].astype(np.float32) + 0.45 * color.astype(np.float32)

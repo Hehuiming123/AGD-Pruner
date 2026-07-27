@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Calibration scan for mixed self/residual action-causal labels."""
+"""Calibration scan for mixed self/residual action-gradient labels."""
 
 from __future__ import annotations
 

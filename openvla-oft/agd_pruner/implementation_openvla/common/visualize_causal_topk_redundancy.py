@@ -3,7 +3,7 @@
 
 This script is an offline diagnostic inspired by the sparsity-pattern figures
 in Sparse ActionGen.  It uses the cached OpenVLA-OFT visual-token features and
-gradient-causal teacher scores, so it does not run LIBERO or the full VLA.
+gradient-sensitivity fused labels, so it does not run LIBERO or the full VLA.
 
 The core question is:
 

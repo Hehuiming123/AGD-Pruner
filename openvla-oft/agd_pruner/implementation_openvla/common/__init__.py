@@ -1,1 +1,1 @@
-"""Shared OpenVLA-OFT causal-pruning implementation."""
+"""Shared OpenVLA-OFT AGD pruning implementation."""

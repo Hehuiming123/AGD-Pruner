@@ -179,7 +179,7 @@ def parse_args():
         default="per_camera",
         help=(
             "Base budget before guarded repairs. per_camera is fixed per-view; "
-            "view_adaptive uses raw causal mass; per_view_adaptive ranks each "
+            "view_adaptive uses raw sensitivity mass; per_view_adaptive ranks each "
             "view first and only then makes bounded cross-view budget shifts."
         ),
     )
@@ -1021,7 +1021,7 @@ class Policy:
                 elif self.args.selection_policy == "conditional":
                     # V2 Conditional Safeguards:
                     # 默认完全等价于 V1-new Gate per-camera top-k。
-                    # 只有检测到局部过度集中、视角 causal mass 失衡、或语义低覆盖时，
+                    # 只有检测到局部过度集中、视角 sensitivity mass 失衡、或语义低覆盖时，
                     # 才启用对应的轻量 safeguard，并且最终仍严格保持同样 K。
                     sem_scores = semantic_anchor_scores(prep.projected_vision, prep.instr_embed, prep.n_vis)
                     if not stream_id:

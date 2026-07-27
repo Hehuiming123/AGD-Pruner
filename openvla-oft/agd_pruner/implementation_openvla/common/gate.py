@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Lightweight Gate scorer shared by OpenVLA-OFT causal-pruning V1/V2.
+"""Lightweight Gate scorer shared by OpenVLA-OFT AGD pruning V1/V2.
 
-This mirrors the StarVLA Gate V1 design: score LM-before visual tokens,
-train on gradient-causal rankings, and do hard per-camera top-k deletion only
+This mirrors the AGD ranker design: score LM-before visual tokens,
+train on gradient-sensitivity rankings, and do hard per-camera top-k deletion only
 at inference.
 
 中文说明：
 Gate 是我们方法的核心可学习打分器。它不直接预测动作，而是学习
 “哪个视觉 token 对动作输出更敏感/更重要”的排序。
 
-训练监督来自离线生成的 gradient-causal label：
+训练监督来自离线生成的 gradient-sensitivity label：
 V1 使用 self-action objective，V2 使用 expert-residual objective。
 推理时 Gate 在 LLM forward 前给视觉 token 打分，随后删除低分 token。
 """
@@ -140,7 +140,7 @@ def make_gate_metadata(n_vis: int, num_images: int, device: torch.device) -> Tup
 
 
 def normalized_teacher_scores(record: Dict, key: str = "causal_scores_log1p_sum_norm") -> np.ndarray:
-    # 标签中保存的 gradient-causal score 可能有不同字段名。
+    # 标签中保存的 gradient-sensitivity score 可能有不同字段名。
     # 这里统一读取并归一化成分布，便于 listwise distillation 或排序损失使用。
     scores = np.asarray(record.get(key, record.get("causal_scores", [])), dtype=np.float32).reshape(-1)
     if scores.size == 0:
@@ -198,7 +198,7 @@ def all_rank_pairwise_loss(
 
     Unlike `multi_keep_boundary_rank_loss`, this loss does not privilege any
     deployment keep ratio.  It samples token pairs across the entire camera-wise
-    ranking, orients each pair according to the gradient-causal teacher, and
+    ranking, orients each pair according to the gradient-sensitivity teacher, and
     gives larger weight to pairs with a clearer teacher-score gap.
 
     中文说明：
@@ -272,7 +272,7 @@ def multi_keep_boundary_rank_loss(
 ) -> torch.Tensor:
     """Rank tokens around the deployment keep boundaries.
 
-    This mirrors the StarVLA V1.1 loss.  Instead of only sampling top-25% vs
+    This mirrors the AGD pairwise ranking loss.  Instead of only sampling top-25% vs
     bottom-50% pairs, it samples positive/negative pairs around every tested
     keep ratio, so the Gate learns the cuts used at prune 10/30/50/70%.
     """

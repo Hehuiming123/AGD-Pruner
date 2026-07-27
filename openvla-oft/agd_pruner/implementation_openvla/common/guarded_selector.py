@@ -1,4 +1,4 @@
-"""V1.5 guarded action-causal token selection.
+"""V1.5 guarded action-gradient token selection.
 
 This module implements a conservative inference-time upgrade over the
 V1-new Gate top-k baseline.  It does not train another model and it never
@@ -60,7 +60,7 @@ class GuardedSelectorConfig:
     min_prune_rate_for_semantic: float = 0.70
 
     # Bounded view allocation.  With two cameras, [0.40, 0.60] means each
-    # camera receives 40%-60% of the final fixed K, decided by causal mass.
+    # camera receives 40%-60% of the final fixed K, decided by sensitivity mass.
     enable_view_budget: bool = True
     view_min_budget_share: float = 0.40
     view_max_budget_share: float = 0.60
@@ -204,7 +204,7 @@ class GuardedSelectorConfig:
     #   - adapt view budgets, giving the wrist view more budget during contact
     #     and placement phases;
     #   - use score confidence to decide whether to add local structure context
-    #     around trusted high-score seeds, or instead preserve spatial diversity
+    #     around trusted high-score seeds, or instead preserve spatial redundancy reduction
     #     inside the high-score candidate pool.
     enable_phase_confidence_repair: bool = False
     phase_min_prune_rate: float = 0.85
@@ -332,7 +332,7 @@ def _bounded_view_budgets(
     min_share: float,
     max_share: float,
 ) -> dict[int, int]:
-    """Allocate fixed total budget by causal mass with per-view bounds."""
+    """Allocate fixed total budget by sensitivity mass with per-view bounds."""
     groups = _groups(cam_ids, scores.size)
     if len(groups) <= 1:
         return {groups[0][0]: int(total_k)}
@@ -1132,7 +1132,7 @@ def phase_confidence_repair_mask(
 
     # Keep the repair tiny when the selector is uncertain.  When it is confident
     # and the phase is contact/place, spend most of the tail budget on local
-    # structure; otherwise spend it on high-score spatial diversity.
+    # structure; otherwise spend it on high-score spatial redundancy reduction.
     if mode == "structure":
         struct_scale = 1.0
         div_ratio = float(config.phase_diversity_replace_low)

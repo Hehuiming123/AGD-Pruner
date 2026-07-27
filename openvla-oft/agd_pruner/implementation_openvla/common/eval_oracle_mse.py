@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""512-state oracle MSE for OpenVLA-OFT causal-pruning labels."""
+"""512-state oracle MSE for OpenVLA-OFT AGD pruning labels."""
 
 from __future__ import annotations
 

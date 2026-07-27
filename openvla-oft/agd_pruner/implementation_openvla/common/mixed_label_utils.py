@@ -1,4 +1,4 @@
-"""Utilities for self/residual mixed action-causal labels."""
+"""Utilities for self/residual mixed action-gradient labels."""
 
 from __future__ import annotations
 

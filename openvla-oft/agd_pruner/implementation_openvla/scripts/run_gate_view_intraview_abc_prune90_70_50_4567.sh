@@ -5,7 +5,7 @@ set -euo pipefail
 #
 # Motivation:
 #   gate_view should be the only module that decides the cross-view budget:
-#       K_agent / K_wrist = bounded allocation from causal mass.
+#       K_agent / K_wrist = bounded allocation from sensitivity mass.
 #
 #   evidence_soft / RiskHead should not reallocate view budgets again.  They
 #   only repair tokens inside the view budgets produced by gate_view:

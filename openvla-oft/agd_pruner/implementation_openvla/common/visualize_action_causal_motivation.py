@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Create motivation visualizations for action-causal token pruning.
+"""Create motivation visualizations for action-gradient token pruning.
 
 This diagnostic is deliberately lightweight: it reads saved causal-label records
 and optional cached token features, then produces visual evidence for four
 claims that motivate the method:
 
-1. gradient-causal scores are sharper and more action-specific than attention;
+1. gradient-sensitivity scores are sharper and more action-specific than attention;
 2. same-budget gradient top-k better differs from action/text/semantic top-k;
 3. high causal tokens can be locally redundant in feature/space;
 4. the relative importance of the two cameras changes across task stages.
@@ -27,7 +27,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Dict, Iterable, List, Tuple
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib-openvla-action-causal-motivation")
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib-openvla-action-gradient-motivation")
 
 import cv2
 import imageio.v2 as imageio
@@ -382,7 +382,7 @@ def main():
         ax.set_ylim(0, 1)
         ax.set_xlabel("RLDS step")
         ax.set_ylabel("Causal mass in agent/global view")
-        ax.set_title(f"Cross-view causal mass changes over task stages: {suite}")
+        ax.set_title(f"Cross-view sensitivity mass changes over task stages: {suite}")
         ax.legend(fontsize=8)
         fig.tight_layout()
         fig.savefig(out / f"{suite}_view_mass_over_stage.png", dpi=160)

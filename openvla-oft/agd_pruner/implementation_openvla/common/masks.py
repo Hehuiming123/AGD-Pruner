@@ -52,7 +52,7 @@ def topk_mask(scores: np.ndarray, keep_ratio: float, cam_ids: np.ndarray | None 
 
 
 def _positive_mass(scores: np.ndarray, mode: str = "shift", temperature: float = 1.0, eps: float = 1e-8) -> np.ndarray:
-    """Convert arbitrary Gate logits into non-negative causal evidence mass.
+    """Convert arbitrary Gate logits into non-negative sensitivity evidence mass.
 
     Gate training optimizes ranking, so its absolute logit scale is not a
     calibrated probability.  For mass-threshold budgeting we only need a
@@ -94,9 +94,9 @@ def causal_mass_adaptive_mask(
     """Per-view causal-mass adaptive visual-token selection.
 
     For each camera independently, sort tokens by Gate score and keep the
-    minimum number whose positive action-causal mass reaches ``tau``.  This is
+    minimum number whose positive sensitivity mass reaches ``tau``.  This is
     the training-free adaptive-budget rule: easy/redundant frames keep fewer
-    tokens, while frames with spread-out causal evidence keep more.
+    tokens, while frames with spread-out sensitivity evidence keep more.
 
     ``mode='continuous'`` returns the exact per-view mass budget.  ``mode=
     'bucket'`` maps each per-view budget upward to a fixed set of token-ratio

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""RLDS helpers for OpenVLA-OFT causal-pruning label generation."""
+"""RLDS helpers for OpenVLA-OFT AGD pruning label generation."""
 
 from __future__ import annotations
 

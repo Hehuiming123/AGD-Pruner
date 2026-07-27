@@ -4,7 +4,7 @@
 The label shards are produced by generate_cogact_fractal_uniform_labels.py and
 contain projected visual token features plus V1/V2/V3Mix token scores.  This
 trainer intentionally optimizes only pairwise ranking loss so it matches the
-current paper setting: the Gate learns the action-causal token ordering, not a
+current paper setting: the Gate learns the action-gradient token ordering, not a
 calibrated score regression target.
 """
 

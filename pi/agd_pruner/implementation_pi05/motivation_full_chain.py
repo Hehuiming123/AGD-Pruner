@@ -3,7 +3,7 @@
 
 Runs the COMPLETE 10-step flow-matching inference chain, backpropagates from
 the FINAL action chunk A_full through all FM steps to visual prefix tokens,
-and compares Ours (action-causal V3mix) against Action Attention, Text
+and compares Ours (action-gradient V3mix) against Action Attention, Text
 Attention, and Random for Top-K pruning at 30/50/70/90 % prune rates.
 
 Each sample's prefix, A_full, noise, and scores are computed ONCE and cached.
@@ -271,7 +271,7 @@ def compute_all_scores(model, obs, noise, prefix_bundle, expert_actions_padded,
         suffix_template_armask, suffix_template_adarms,
         positions, attention_mask, noise)
 
-    # 2. Compute action-causal gradients via VJP
+    # 2. Compute action-gradient gradients via VJP
     # L_self = mean(A_full ** 2), L_res = masked_mean((A_full - expert_padded) ** 2)
     # Differentiate through the full chain
 

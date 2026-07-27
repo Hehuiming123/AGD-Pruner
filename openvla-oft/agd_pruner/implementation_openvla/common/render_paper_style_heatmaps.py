@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render paper-style heatmap panels from saved action-causal label records."""
+"""Render paper-style heatmap panels from saved action-gradient label records."""
 
 from __future__ import annotations
 

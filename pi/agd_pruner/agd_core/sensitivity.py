@@ -1,4 +1,7 @@
-"""Offline action-gradient sensitivity utilities."""
+"""Action-gradient sensitivity utilities for AGD-Pruner.
+
+This module implements the paper's offline sensitivity labels: Self-Action Sensitivity, Expert-Residual Sensitivity, their rank-normalized fusion, and pairwise ranker supervision.
+"""
 
 from __future__ import annotations
 
@@ -37,7 +40,7 @@ def rank_normalize(scores: torch.Tensor, valid_mask: torch.Tensor | None = None)
 
 
 def gradient_norm_scores(loss: torch.Tensor, token_tensor: torch.Tensor) -> torch.Tensor:
-    """Compute per-token gradient norm for a scalar action objective."""
+    """Compute per-token gradient norms for a scalar action-space objective."""
 
     grad = torch.autograd.grad(loss, token_tensor, retain_graph=True, create_graph=False)[0]
     return grad.float().flatten(start_dim=-1).norm(dim=-1)
@@ -57,7 +60,7 @@ def fused_sensitivity(
     alpha: float = 1.0,
     valid_mask: torch.Tensor | None = None,
 ) -> torch.Tensor:
-    """Fuse Self-Action and Expert-Residual scores after rank normalization."""
+    """Build the fused sensitivity label after within-frame rank normalization."""
 
     return rank_normalize(self_scores, valid_mask) + float(alpha) * rank_normalize(residual_scores, valid_mask)
 
@@ -69,7 +72,7 @@ def pairwise_ranking_loss(
     pairs_per_frame: int = 1024,
     margin: float = 0.1,
 ) -> torch.Tensor:
-    """Sample pairwise ranking constraints from teacher token ordering."""
+    """Match ranker predictions to the fused sensitivity-label ordering."""
 
     if pred_scores.ndim == 1:
         pred_scores = pred_scores.unsqueeze(0)

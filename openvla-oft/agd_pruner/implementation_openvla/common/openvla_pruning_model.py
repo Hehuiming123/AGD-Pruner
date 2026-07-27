@@ -405,7 +405,7 @@ class OpenVLAPruningModel:
                     attn_out = self._forward_from_projected(
                         prep, prep.projected_vision, output_attentions=True, return_full_hidden=True)
                     attn_scores = self.attention_scores(attn_out["attentions"], prep, attn_out["n_projected"], attn_out["action_start"])
-                    # VL-Semantic prior from hidden states (cosine similarity, StarVLA method)
+                    # VL-Semantic prior from hidden states (cosine similarity, AGD-Pruner method)
                     if "full_last_hidden" in attn_out:
                         vl_prior = self.vl_semantic_prior(
                             attn_out["full_last_hidden"], attn_out["n_projected"], attn_out["action_start"])
@@ -455,7 +455,7 @@ class OpenVLAPruningModel:
         }
 
     def vl_semantic_prior(self, last_hidden: torch.Tensor, n_projected: int, action_start: int) -> np.ndarray:
-        """Cosine-similarity semantic prior between visual and instruction hidden states (StarVLA eq)."""
+        """Cosine-similarity semantic prior between visual and instruction hidden states (AGD-Pruner eq)."""
         import torch.nn.functional as F
         hidden = last_hidden[0].float()
         vis_pos = torch.arange(1, 1 + n_projected - 1, device=hidden.device)  # visual tokens (skip position 0)

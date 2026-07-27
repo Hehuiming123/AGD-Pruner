@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare OpenVLA-OFT V1/V2 oracle pruning MSE results.
 
-The table format mirrors the StarVLA oracle summaries: overall mean MSE,
+The table format mirrors the AGD oracle summaries: overall mean MSE,
 paired win-rate on matched states, per-suite MSE, and a direct V1-vs-V2
 gradient comparison.  It reads per-suite `oracle_details.jsonl` files produced
 by `eval_oracle_mse.py`.
@@ -194,7 +194,7 @@ def main() -> None:
         "",
         "Setting: LIBERO spatial/object/goal/10, 512 matched RLDS states per suite, real visual-token deletion, per-camera top-k, prune ratios 10/30/50/70% (keep ratios 90/70/50/30%).",
         "",
-        "V1 uses `J_self = ||a_pred||^2`. V2 uses `J_residual = ||a_pred - a_expert||^2`. MSE is always measured between pruned action and full unpruned model action, matching the StarVLA oracle protocol.",
+        "V1 uses `J_self = ||a_pred||^2`. V2 uses `J_residual = ||a_pred - a_expert||^2`. MSE is always measured between pruned action and full unpruned model action, matching the AGD oracle protocol.",
         "",
     ]
 

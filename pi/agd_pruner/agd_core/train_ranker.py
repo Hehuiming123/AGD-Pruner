@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train an AGD ranker from cached token features and fused labels.
+"""Train an AGD token ranker from cached features and fused sensitivity labels.
 
 The cache file is expected to contain a dictionary with tensors:
 

@@ -90,7 +90,7 @@ class AGDTokenRanker(nn.Module):
         text_features: torch.Tensor,
         state_features: torch.Tensor | None = None,
     ) -> torch.Tensor:
-        """Return ranker logits with shape `[B, N]`."""
+        """Return ranker predictions with shape `[B, N]`."""
 
         if token_features.ndim != 3:
             raise ValueError("token_features must have shape [B, N, D]")

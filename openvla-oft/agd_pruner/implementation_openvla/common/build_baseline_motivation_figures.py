@@ -147,7 +147,7 @@ def plot_mse_by_keep(overall: list[dict], out_path: Path) -> None:
     ax.invert_xaxis()
     ax.set_xlabel("Keep ratio")
     ax.set_ylabel("Action chunk MSE vs full OpenVLA-OFT (log)")
-    ax.set_title("Same-budget offline action MSE: action-causal vs saliency baselines")
+    ax.set_title("Same-budget offline action MSE: action-gradient vs saliency baselines")
     ax.grid(True, which="both", alpha=0.25)
     ax.legend(frameon=False, ncol=2)
     fig.tight_layout()
@@ -211,7 +211,7 @@ def plot_win_rates(win_rows: list[dict], keep: float, out_path: Path) -> None:
     ax.axhline(50, color="#333333", linewidth=1.2, linestyle="--")
     ax.set_ylim(0, 100)
     ax.set_ylabel("Paired win rate of Action-Causal (%)")
-    ax.set_title(f"How often action-causal has lower MSE at keep {keep:.0%}")
+    ax.set_title(f"How often action-gradient has lower MSE at keep {keep:.0%}")
     ax.grid(True, axis="y", alpha=0.25)
     ax.tick_params(axis="x", rotation=18)
     for bar, val in zip(bars, vals):

@@ -395,7 +395,7 @@ def main() -> None:
             "gradient",
             ["action_attention", "text_attention", "vl_semantic_attention", "random"],
             fig_dir / "qwen_ratio_vs_action_causal.png",
-            "Qwen3-VL-OFT: baseline MSE ratio vs action-causal",
+            "Qwen3-VL-OFT: baseline MSE ratio vs action-gradient",
         )
     )
     ratios.extend(
@@ -405,7 +405,7 @@ def main() -> None:
             "gradient",
             ["action_attention", "text_attention", "vl_semantic_prior", "random"],
             fig_dir / "qwen_text_vision_prior_ratio_vs_action_causal.png",
-            "Qwen3-VL-OFT: text/vision prior MSE ratio vs action-causal",
+            "Qwen3-VL-OFT: text/vision prior MSE ratio vs action-gradient",
         )
     )
     ratios.extend(
@@ -415,7 +415,7 @@ def main() -> None:
             "gradient",
             ["action_attention", "text_attention", "vl_semantic_attention", "random"],
             fig_dir / "openvla_active_ratio_vs_action_causal.png",
-            "OpenVLA-OFT active: baseline MSE ratio vs action-causal",
+            "OpenVLA-OFT active: baseline MSE ratio vs action-gradient",
         )
     )
     ratios.extend(
@@ -425,7 +425,7 @@ def main() -> None:
             "gradient",
             ["action_attention", "text_attention", "vl_semantic_attention", "random"],
             fig_dir / "openvla_strong_candidate_ratio_vs_action_causal.png",
-            "OpenVLA-OFT strong candidate: baseline MSE ratio vs action-causal",
+            "OpenVLA-OFT strong candidate: baseline MSE ratio vs action-gradient",
         )
     )
     ratios.extend(
@@ -463,7 +463,7 @@ def main() -> None:
         [0.9, 0.8, 0.7, 0.5],
         saliency_methods,
         fig_dir / "qwen_saliency_baselines_all_keeps.png",
-        "Qwen3-VL-OFT: action/text/VL-attention baselines vs action-causal",
+        "Qwen3-VL-OFT: action/text/VL-attention baselines vs action-gradient",
     )
     plot_saliency_grouped_bars(
         rows,
@@ -471,7 +471,7 @@ def main() -> None:
         [0.9, 0.8, 0.7, 0.5],
         ["gradient", "action_attention", "text_attention", "vl_semantic_prior"],
         fig_dir / "qwen_text_vision_prior_all_keeps.png",
-        "Qwen3-VL-OFT: text-vision semantic prior vs action-causal",
+        "Qwen3-VL-OFT: text-vision semantic prior vs action-gradient",
     )
     plot_saliency_grouped_bars(
         rows,
@@ -479,7 +479,7 @@ def main() -> None:
         [0.9, 0.7, 0.5, 0.3],
         saliency_methods,
         fig_dir / "openvla_active_saliency_baselines_all_keeps.png",
-        "OpenVLA-OFT active: action/text/VL-attention baselines vs action-causal",
+        "OpenVLA-OFT active: action/text/VL-attention baselines vs action-gradient",
     )
     plot_mse_bar(
         rows,

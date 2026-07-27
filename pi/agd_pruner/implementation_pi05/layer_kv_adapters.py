@@ -64,7 +64,7 @@ def make_layer_pruning_plan(config: SelectorConfig, *, depth: int = 18) -> Layer
         shape_reducing=True,
         note=(
             note
-            + " Uses the StarVLA unrolled Gemma adapter to physically shorten prefix tokens after the trigger layer."
+            + " Uses the AGD unrolled Gemma adapter to physically shorten prefix tokens after the trigger layer."
         ),
     )
 

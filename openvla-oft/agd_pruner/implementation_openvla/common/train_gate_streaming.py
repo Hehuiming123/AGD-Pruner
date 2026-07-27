@@ -2,7 +2,7 @@
 """Low-RAM Gate training from sharded OpenVLA-OFT feature cache.
 
 The normal cached trainer concatenates all shards into CPU RAM, which is fine
-for StarVLA-sized features but too large for OpenVLA-OFT (512 visual tokens).
+for large-scale features but too large for OpenVLA-OFT (512 visual tokens).
 This trainer streams one shard at a time and keeps the checkpoint format
 identical to `train_gate_cached.py`.
 """

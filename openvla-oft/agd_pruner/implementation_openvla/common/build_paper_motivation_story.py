@@ -505,7 +505,7 @@ def write_report(out_dir: Path, qwen_rows: list[dict], cross_rows: list[dict], s
     lines = [
         "# Paper Motivation Story",
         "",
-        "This folder collects paper-facing figures that connect action-causal token selection to action consistency and task robustness.",
+        "This folder collects paper-facing figures that connect action-gradient token selection to action consistency and task robustness.",
         "",
         "## Qwen3-VL Action MSE",
         "",
@@ -527,7 +527,7 @@ def write_report(out_dir: Path, qwen_rows: list[dict], cross_rows: list[dict], s
         "",
         "## Cross-Model Ratio Highlights at 70% Keep",
         "",
-        "| source | baseline | MSE ratio vs action-causal |",
+        "| source | baseline | MSE ratio vs action-gradient |",
         "|---|---|---:|",
     ]
     for row in cross_rows:
@@ -598,7 +598,7 @@ def main() -> None:
         "Qwen3-VL-OFT corrected attention",
         ["gradient", "action_attention", "text_attention", "vl_semantic_attention", "random"],
         fig_dir / "qwen_attention_ratio.png",
-        "Qwen3-VL-OFT: action-causal vs attention baselines",
+        "Qwen3-VL-OFT: action-gradient vs attention baselines",
     )
     plot_two_panel_core_ratio(ratio_rows, fig_dir / "core_ratio_two_panel.png", CORE_RATIO_PALETTES["paper"])
     for palette_name, palette in CORE_RATIO_PALETTES.items():

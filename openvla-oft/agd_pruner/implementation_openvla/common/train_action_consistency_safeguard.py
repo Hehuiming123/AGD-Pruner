@@ -2,7 +2,7 @@
 """Train a lightweight Safeguard head from real pruned-action consistency.
 
 This is the action-consistency version of the safeguard module.  The Gate is
-kept frozen and still provides token-level action-causal ranking.  For each
+kept frozen and still provides token-level action-gradient ranking.  For each
 cached/RLDS state, we sample one keep ratio from a continuous range and several
 candidate safeguard controls:
 

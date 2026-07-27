@@ -585,7 +585,7 @@ def write_report(out_dir: Path, suite_rows: list[dict], overall_rows: list[dict]
         "",
         "- Panel (a): use `visualizations/*/*.png` columns `Visual saliency`, `Action-causal heatmap`, and model-view observations.",
         "- Panel (b): the strongest practical substitute currently available is the same-budget action MSE comparison. A GPU counterfactual top-token removal run can be added later if needed.",
-        "- Panel (c): use the MSE-vs-keep curve and keep-30 bar chart; these directly show that action-aligned selection preserves action chunks much better than random and that the learned/full selector is competitive with action-causal top-k.",
+        "- Panel (c): use the MSE-vs-keep curve and keep-30 bar chart; these directly show that action-aligned selection preserves action chunks much better than random and that the learned/full selector is competitive with action-gradient Top-K.",
         "",
         "## Generated Visualizations",
         "",
@@ -598,7 +598,7 @@ def write_report(out_dir: Path, suite_rows: list[dict], overall_rows: list[dict]
         "",
         "## Suggested Paper Wording",
         "",
-        "These experiments support the claim that VLA token compression should preserve action-causal visual evidence rather than merely visually salient tokens. Under the same token budget, random selection causes much larger action chunk deviation, while action-causal and learned risk-aware selectors keep the pruned model close to the full model.",
+        "These experiments support the claim that VLA token compression should preserve action-sensitive visual evidence rather than merely visually salient tokens. Under the same token budget, random selection causes much larger action chunk deviation, while action-gradient and learned risk-aware selectors keep the pruned model close to the full model.",
     ]
     (out_dir / "motivation_experiment_report.md").write_text("\n".join(lines), encoding="utf-8")
 

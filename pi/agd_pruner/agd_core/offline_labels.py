@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generic offline label construction entry point.
+"""Generic offline construction of fused sensitivity labels.
 
 Backbone-specific adapters are loaded by import path.  An adapter must expose:
 
@@ -9,7 +9,7 @@ Backbone-specific adapters are loaded by import path.  An adapter must expose:
   action_loss_residual(output, sample)
   materialize_record(sample, output, self_scores, residual_scores, fused_scores)
 
-This keeps the AGD logic independent from official backbone code.
+This keeps AGD label construction independent from backbone-specific code.
 """
 
 from __future__ import annotations

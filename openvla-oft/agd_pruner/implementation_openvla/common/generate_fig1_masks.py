@@ -5,7 +5,7 @@ Semantic Attn → instruction-to-visual cosine similarity in LM hidden space
                  (reuses project's vl_semantic_prior_scores logic)
 Action Attn   → action-token-to-visual hidden similarity fallback
                  (reuses project's action_hidden_similarity_scores logic)
-Ours          → our Gate-predicted action-causal scores (from teacher labels)
+Ours          → our Gate-predicted sensitivity scores (from fused labels)
 """
 
 from __future__ import annotations
@@ -28,7 +28,7 @@ from causal_pruning.common.masks import grid_shape
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# 1. Load a selected frame (with images + teacher scores + cached features)
+# 1. Load a selected frame (with images + fused labels + cached features)
 # ═══════════════════════════════════════════════════════════════════════
 
 def load_label_records(label_dir: str, suites: list[str]) -> list:

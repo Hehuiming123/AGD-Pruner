@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summarize OpenVLA-OFT causal-pruning LIBERO online eval directories."""
+"""Summarize OpenVLA-OFT AGD pruning LIBERO online eval directories."""
 
 from __future__ import annotations
 

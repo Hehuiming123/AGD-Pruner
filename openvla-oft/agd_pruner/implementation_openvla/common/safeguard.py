@@ -1,8 +1,8 @@
 """Lightweight learned safeguard controller for OpenVLA-OFT pruning.
 
-The Gate learns token-level action-causal ranking.  This module learns a
+The Gate learns token-level action-gradient ranking.  This module learns a
 low-dimensional controller over the selector: view budget, tail repair, and
-spatial diversity strength.  It is trained from cached Gate features without
+spatial redundancy-reduction strength.  It is trained from cached Gate features without
 changing the V3Mix token labels.
 """
 

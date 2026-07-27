@@ -9,7 +9,7 @@ set -euo pipefail
 #   - Learned RiskHead / ACSD-style repair is the strongest observed prune90
 #     direction (~89.5%).
 #   - This script combines them conservatively: evidence_soft builds the base
-#     fixed-budget set; RiskHead proposes a repair set; only a small low-causal
+#     fixed-budget set; RiskHead proposes a repair set; only a small low-sensitivity
 #     tail of the base set may be swapped.
 #
 # The total keep count K is unchanged and token deletion still happens before

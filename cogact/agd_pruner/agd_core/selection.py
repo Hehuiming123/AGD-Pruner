@@ -1,4 +1,7 @@
-"""Gradient-free guarded token selection."""
+"""Gradient-free token selection for AGD-Pruner.
+
+The selector combines ranker predictions with spatial redundancy reduction and view-adaptive allocation. Single-view policies reduce to Global Top-K with spatial redundancy reduction.
+"""
 
 from __future__ import annotations
 
@@ -37,7 +40,7 @@ def spatial_redundancy_reduction(
     lambda_sp: float = 0.1,
     sigma: float = 0.18,
 ) -> torch.Tensor:
-    """Penalize dense spatial clusters independently in each camera view."""
+    """Reduce local token clustering independently within each camera view."""
 
     if valid_mask is None:
         valid_mask = torch.ones_like(scores, dtype=torch.bool)
@@ -64,7 +67,7 @@ def view_adaptive_allocation(
     q_min: float = 0.35,
     q_max: float = 0.65,
 ) -> dict[int, int]:
-    """Allocate retained-token budget by per-view action-causal mass."""
+    """Allocate retained-token budget by per-view predicted sensitivity mass."""
 
     cams = [int(c) for c in torch.unique(camera_ids[valid_mask]).tolist()]
     if not cams:
@@ -104,7 +107,7 @@ def guarded_select(
     valid_mask: torch.Tensor | None,
     config: SelectionConfig,
 ) -> torch.Tensor:
-    """Return a boolean keep mask after guarded AGD selection."""
+    """Return a boolean keep mask after AGD token selection."""
 
     n_tokens = int(ranker_scores.numel())
     if valid_mask is None:

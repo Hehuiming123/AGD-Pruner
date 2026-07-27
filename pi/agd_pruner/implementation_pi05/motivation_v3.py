@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PI0.5 motivation experiment — compares action-causal vs attention vs random pruning.
+"""PI0.5 motivation experiment — compares action-gradient vs attention vs random pruning.
 Uses VJP-based velocity-field gradient at t=0.3 (validated optimal timestep),
 which produces identical token rankings to full-chain grad but is 10× faster.
 

@@ -14,7 +14,7 @@ where each binary mask is a same-budget MMR subset target for one keep ratio.
 
 The goal is Action-Causal Set Distillation:
 
-* `teacher` keeps the original gradient-causal score for full ranking;
+* `teacher` keeps the original gradient-sensitivity score for full ranking;
 * `subset_teacher` teaches the Gate which non-redundant evidence set should be
   kept under fixed token budgets.
 
@@ -170,7 +170,7 @@ def main():
         "density_top_r": int(args.density_top_r),
         "spatial_sigma": float(args.spatial_sigma),
         "created_at_unix": time.time(),
-        "note": "MMR subset targets are generated from existing gradient-causal teacher and cached token features.",
+        "note": "MMR subset targets are generated from existing gradient-sensitivity teacher and cached token features.",
     }
     out_index["shards"] = []
 

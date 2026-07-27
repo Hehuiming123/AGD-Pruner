@@ -7,7 +7,7 @@ mass. This guarantees spatial coverage with O(N log N) complexity (~1ms).
 
 Key idea:
   MMR's benefit at extreme pruning rates (0.884 vs 0.875 at prune90) comes
-  primarily from *spatial diversity* — preventing redundant selection from
+  primarily from *spatial redundancy reduction* — preventing redundant selection from
   the same image region.  We achieve the same effect by:
   1. Dividing the visual field into a coarse spatial grid.
   2. Allocating tokens per cell proportional to gate-score mass.
@@ -98,7 +98,7 @@ def spatial_stratified_select_indices(
         if idx.numel() > 0:
             cell_groups[int(c)] = idx
 
-    # Allocate budget per cell proportionally to causal mass
+    # Allocate budget per cell proportionally to sensitivity mass
     cell_masses = {}
     total_mass = 0.0
     for c, idx in cell_groups.items():
@@ -195,7 +195,7 @@ def gridmax_select_indices(
     spatial_sigma: float = 0.10,
     top_r: int = 8,
 ) -> torch.Tensor:
-    """Grid-Max + Global Fill: ultra-low-latency spatial diversity.
+    """Grid-Max + Global Fill: ultra-low-latency spatial redundancy reduction.
 
     Algorithm:
       1. Partition tokens into a spatial grid (grid_size × grid_size cells).

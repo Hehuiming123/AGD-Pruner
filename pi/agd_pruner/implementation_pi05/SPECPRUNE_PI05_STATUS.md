@@ -1,15 +1,18 @@
-# SpecPrune-VLA on PI0.5
+# SpecPrune-VLA Notes for PI0.5
 
-The previous PI0.5 `specprune_vla` pre-LLM selector is retired. It mixed a StarVLA MMR/min-redundancy routine with semantic/geometry proxies. Neither is part of SpecPrune-VLA's paper algorithm, so its rollout outputs must not be reported.
+This note documents the PI0.5 adapter status for SpecPrune-VLA style baselines. It is kept separate from AGD-Pruner because SpecPrune-VLA requires layer-wise and action-context pruning mechanisms that differ from our prefix-token gathering path.
 
-The paper requires all of the following:
+## Required Mechanisms
 
-1. previous-step real middle/deep visual-to-instruction attention for global
-Top-K;
-2. raw-patch similarity against a velocity-selected historical frame for
-dynamic Top-K;
-3. real current layer-1 and layer-2 visual-to-instruction attention for local
-Top-K; and
-4. progressive in-backbone pruning using layer confidence and EMA importance.
+A faithful PI0.5 implementation would need:
 
-Items 3 and 4 require a shape-reducing unrolled Gemma execution path. The official PI0.5 `nn.scan` implementation cannot reduce token length in its carry. Until the unrolled path matches the official full model numerically, the method is fail-closed and no SpecPrune PI0.5 online result is valid.
+1. visual-to-instruction attention from previous steps for global Top-K selection;
+2. raw-patch or feature similarity against a velocity-selected history frame;
+3. current layer-level visual-to-instruction attention for local Top-K selection; and
+4. progressive in-backbone pruning with confidence or EMA importance.
+
+PI0.5 uses a scanned Gemma execution path in the official OpenPI implementation. Mid-layer token-count reduction is therefore not available without an unrolled module that is numerically checked against the full model.
+
+## Guardrail
+
+The adapter does not silently report a pre-LLM proxy as a faithful layer-wise SpecPrune-VLA implementation. If a shape-reducing layer adapter is needed, it should be enabled explicitly and validated before use in latency tables.

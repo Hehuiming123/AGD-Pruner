@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert AGD label records into the compact ranker-training cache."""
+"""Convert fused sensitivity-label records into a ranker-training cache."""
 
 from __future__ import annotations
 

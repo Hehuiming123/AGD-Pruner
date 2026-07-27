@@ -1,4 +1,4 @@
-"""Conditional lightweight safeguards for action-causal token pruning.
+"""Conditional lightweight safeguards for action-gradient token pruning.
 
 The key design is deliberately conservative:
 
@@ -56,7 +56,7 @@ class ConditionalSafeguardConfig:
     spatial_bin_grid: int = 4
     spatial_concentration_threshold: float = 0.35
 
-    # Trigger view safeguard when causal mass strongly favors one view.
+    # Trigger view safeguard when sensitivity mass strongly favors one view.
     view_mass_low: float = 0.25
     view_mass_high: float = 0.75
     min_view_budget_share: float = 0.45

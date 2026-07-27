@@ -4,7 +4,7 @@ set -euo pipefail
 # Run only the learned-RiskHead C variant on four GPUs.
 #
 # C = gate_view dynamic cross-view budget + learned RiskHead intra-view repair.
-# The view budget is always assigned by causal mass first.  RiskHead only
+# The view budget is always assigned by sensitivity mass first.  RiskHead only
 # controls intra-view safeguards such as redundancy suppression and semantic
 # rescue, so it does not fight with gate_view's cross-view allocation.
 

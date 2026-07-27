@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate compact motivation figures for action-causal token pruning.
+"""Generate compact motivation figures for action-gradient token pruning.
 
 The figure is designed to support the paper motivation:
 
@@ -8,7 +8,7 @@ The figure is designed to support the paper motivation:
 
 For each selected state, the script renders three panels:
   1. observation: global and wrist views;
-  2. same-budget mask difference between a baseline score and action-causal;
+  2. same-budget mask difference between a baseline score and action-gradient;
   3. action shift: MSE to the full-policy action chunk after pruning.
 
 It can run in two modes:
@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib-openvla-action-causal-misalignment")
+os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib-openvla-action-gradient-misalignment")
 os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
 
 import cv2
@@ -151,8 +151,8 @@ def rank_candidates(args: argparse.Namespace) -> list[Candidate]:
                 iou = mask_iou(causal_keep, comp_keep)
                 causal_only_mass = float(causal_mass[causal_only].sum())
                 compare_only_mass = float(causal_mass[compare_only].sum())
-                # Prefer samples where baseline misses high action-causal mass
-                # and keeps tokens with lower action-causal mass.
+                # Prefer samples where baseline misses high sensitivity mass
+                # and keeps tokens with lower sensitivity mass.
                 score = (1.0 - iou) + 1.7 * causal_only_mass - 0.4 * compare_only_mass
                 out.append(Candidate(suite, rec, name, key, args.keep_ratio, iou, causal_only_mass, compare_only_mass, score))
     out.sort(key=lambda c: c.score, reverse=True)
@@ -177,7 +177,7 @@ def grid_shape(n: int) -> tuple[int, int]:
 def overlay_diff_single(image: np.ndarray, causal_keep: np.ndarray, comp_keep: np.ndarray, alpha: float) -> np.ndarray:
     """Overlay one camera's token mask difference.
 
-    green outline: both kept; blue: action-causal only; red: baseline only;
+    green outline: both kept; blue: action-gradient only; red: baseline only;
     gray: both pruned.
     """
     out = image.copy()
@@ -283,7 +283,7 @@ def draw_action_panel(ax, cand: Candidate, action_info: dict | None):
     ax.set_title("Action shift", fontsize=12, weight="bold")
     if action_info is None:
         vals = [cand.compare_only_mass, cand.causal_only_mass]
-        labels = [f"{cand.compare_name}\nkept low-causal", "missed\ncausal mass"]
+        labels = [f"{cand.compare_name}\nkept low-sensitivity", "missed\nsensitivity mass"]
         colors = ["#e23b2e", "#2474d9"]
         ax.bar(labels, vals, color=colors, width=0.58)
         ax.set_ylabel("Causal mass proxy")
@@ -319,7 +319,7 @@ def render_sample_figure(cand: Candidate, action_info: dict | None, out_path: Pa
     ax1.imshow(combine_camera_panels(rec, causal_keep, comp_keep, alpha), aspect="auto")
     ax1.set_title("Same-budget mask difference", fontsize=12, weight="bold")
     ax1.axis("off")
-    ax1.text(0.02, 0.04, "blue: action-causal only", transform=ax1.transAxes, fontsize=8.5, color="#0b4fb3",
+    ax1.text(0.02, 0.04, "blue: action-gradient only", transform=ax1.transAxes, fontsize=8.5, color="#0b4fb3",
              bbox=dict(facecolor="white", edgecolor="none", alpha=0.72, boxstyle="round,pad=0.18"))
     ax1.text(0.48, 0.04, "red: baseline only", transform=ax1.transAxes, fontsize=8.5, color="#b51f1a",
              bbox=dict(facecolor="white", edgecolor="none", alpha=0.72, boxstyle="round,pad=0.18"))
@@ -395,7 +395,7 @@ def write_readme(args: argparse.Namespace, selected: list[Candidate], out_dir: P
         "",
         "Panel design:",
         "- Observation: global and wrist images.",
-        "- Same-budget mask difference: green=both keep, gray=both prune, blue=action-causal only, red=baseline only.",
+        "- Same-budget mask difference: green=both keep, gray=both prune, blue=action-gradient only, red=baseline only.",
         "- Action shift: MSE to full-policy action chunk when `--compute_action_shift` is enabled.",
         "",
         f"keep_ratio: `{args.keep_ratio}`",

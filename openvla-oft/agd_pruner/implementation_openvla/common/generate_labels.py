@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate OpenVLA-OFT gradient-causal labels for V1/V2."""
+"""Generate OpenVLA-OFT gradient-sensitivity labels for V1/V2."""
 
 from __future__ import annotations
 
@@ -181,7 +181,7 @@ def build_record(args, suite, dataset_name, ds_path, episode_index, step_index, 
     norms = normalize_scores(grad["causal_scores"])
     images = payload["images"]
     rec = {
-        # --- StarVLA-compatible fields ---
+        # --- AGD-Pruner-compatible fields ---
         "schema_version": "openvla_oft_gradient_causal_v3_prenorm_corrected",
         "label_type": "teacher_pred_action_gradient_prenorm_hidden",
         "source_type": "rlds_demo_episode",

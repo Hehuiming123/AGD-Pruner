@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Single-suite LIBERO-Plus runner for our best prune70 action-causal selector.
+# Single-suite LIBERO-Plus runner for our best prune70 action-gradient selector.
 #
 # It starts one HTTP policy server with:
 #   V3 mixed-label Gate + evidence-soft safeguard + hybrid tail repair

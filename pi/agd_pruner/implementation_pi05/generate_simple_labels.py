@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate PI0.5 V1/V2-style teacher scores from cached token features.
+"""Generate PI0.5 V1/V2-style fused labels from cached token features.
 
 This is the first real, cache-backed label path for PI0.5.  It keeps the
 teacher format compatible with the Gate trainer while we wire the heavier

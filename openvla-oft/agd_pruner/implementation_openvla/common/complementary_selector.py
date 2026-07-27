@@ -22,7 +22,7 @@ Only the final boolean mask is moved to CPU because the existing pruning model
 目前支持的互补思想：
 
 * MMR/feature density/spatial NMS：降低高分 token 的冗余，避免保留一堆相似或相邻重复 token。
-* View complement/floor：在总预算固定时，让两个相机视角的预算可以按 causal mass 流动，同时防止某个视角被删空。
+* View complement/floor：在总预算固定时，让两个相机视角的预算可以按 sensitivity mass 流动，同时防止某个视角被删空。
 * Temporal causal memory：给上一帧重要 token 或其邻域一点加分，降低连续控制中的 mask 抖动。
 """
 
@@ -183,7 +183,7 @@ def _view_budgets_by_mass(
     # 在固定总 K 下，为每个 camera/view 分配预算。
     # 设计原则：
     # 1. 先给每个视角一个安全 floor，避免某个视角被 global top-k 删空。
-    # 2. 剩余预算按该视角 causal mass 分配。某个视角当前更影响动作，就给它更多 token。
+    # 2. 剩余预算按该视角 sensitivity mass 分配。某个视角当前更影响动作，就给它更多 token。
     # 3. 处理 rounding，保证各视角 K_c 之和严格等于 total_k。
     cams = torch.unique(cam_ids.long()).tolist()
     if len(cams) <= 1:
@@ -218,7 +218,7 @@ def _view_budgets_by_mass(
         if budgets[c] >= idx.numel():
             masses[c] = 0.0
         else:
-            # causal mass 表示该视角当前整体动作敏感性强弱。
+            # sensitivity mass 表示该视角当前整体动作敏感性强弱。
             # 用 clamp_min(0) 是为了避免极端归一化/加权后负值影响预算分配。
             masses[c] = float(scores[idx].clamp_min(0).sum().item())
     total_mass = sum(masses.values())

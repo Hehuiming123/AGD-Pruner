@@ -134,7 +134,7 @@ def _teacher_from_meta(meta: Dict, n_tok: int) -> torch.Tensor:
                 if s > 0:
                     arr = arr / s
                 return torch.from_numpy(arr.astype(np.float32, copy=False))
-    raise KeyError("No V3Mix/causal teacher score found in record meta.")
+    raise KeyError("No V3Mix/causal fused label found in record meta.")
 
 
 def _install_numpy_pickle_compat() -> None:

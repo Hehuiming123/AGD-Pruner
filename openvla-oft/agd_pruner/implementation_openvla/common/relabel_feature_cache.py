@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reuse an existing feature cache and replace only the teacher scores.
+"""Reuse an existing feature cache and replace only the fused labels.
 
 The frozen OpenVLA-OFT token features are independent of the causal-label
 variant.  When a new label set uses the same suite/episode/step sampling, this

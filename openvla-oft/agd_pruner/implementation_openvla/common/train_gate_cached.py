@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Train OpenVLA-OFT Gate from pre-extracted feature cache.
 
-This is the OpenVLA-OFT counterpart of the StarVLA cached Gate trainer.  It
+This is the OpenVLA-OFT counterpart of the AGD cached ranker trainer.  It
 loads frozen VLA features once, splits by episode when metadata is available,
 logs train-step timing/loss trends, and saves init/last/best checkpoints.
 """

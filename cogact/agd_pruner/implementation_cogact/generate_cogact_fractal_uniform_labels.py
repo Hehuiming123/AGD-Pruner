@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate action-causal token labels for CogACT on Fractal/RT-1 data.
+"""Generate action-gradient token labels for CogACT on Fractal/RT-1 data.
 
 This is intentionally self-contained for the SIMPLER/CogACT pilot:
 it streams the official `fractal20220817_data` TFDS builder from GCS or a local
