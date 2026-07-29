@@ -1,6 +1,6 @@
 # AGD-Pruner
 
-AGD-Pruner is a release of **Action-Gradient-Distilled Pruning** for Vision-Language-Action policies. The repository follows an official-code-plus method-patch layout: each backbone folder contains the corresponding official project code, our AGD-Pruner implementation, launch scripts, and one released 10K-frame ranker checkpoint.
+AGD-Pruner is a release of **Action-Gradient-Distilled Visual Token Pruning** for Vision-Language-Action policies. The repository follows an official-code-plus method-patch layout: each backbone folder contains the corresponding official project code, our AGD-Pruner implementation, launch scripts, and one released 10K-frame ranker checkpoint.
 
 <p align="left"><a href="figures/framework.jpg"><img src="figures/framework.jpg" alt="AGD-Pruner framework" width="1160"></a></p>
 
