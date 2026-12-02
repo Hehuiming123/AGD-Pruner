@@ -1,6 +1,39 @@
+<div align="center">
+
 # AGD-Pruner
 
+### Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models
+
+**AAAI 2027** &nbsp; | &nbsp; Accepted on **December 1, 2026**
+
+Xing Lan<sup>1</sup>, Huiming He<sup>1</sup>, Weifan Guan<sup>2</sup>, Feiliang Ren<sup>1</sup>,<br>
+Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, Qinghao Hu<sup>2,*</sup>
+
+<sup>1</sup> School of Computer Science and Engineering, Northeastern University<br>
+<sup>2</sup> Institute of Automation, Chinese Academy of Sciences<br>
+<sup>3</sup> Nanjing University of Science and Technology<br>
+<sup>*</sup> Sole corresponding author: [Qinghao Hu](mailto:huqinghao2014@ia.ac.cn)
+
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-25734d?style=flat-square)](https://aaai.org/conference/aaai/aaai-27/)
+[![Project Page](https://img.shields.io/badge/Project-Page-2468ba?style=flat-square)](https://hehuiming123.github.io/AGD-Pruner/)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b53147?style=flat-square)](docs/assets/AGD-Pruner.pdf)
+[![Supplement](https://img.shields.io/badge/Supplement-PDF-687584?style=flat-square)](docs/assets/AGD-Pruner-Supplement.pdf)
+[![Code release](https://img.shields.io/badge/Initial%20Code-2026--07--26-586673?style=flat-square)](#news)
+
+[Project Page](https://hehuiming123.github.io/AGD-Pruner/) &nbsp;·&nbsp; [Paper](docs/assets/AGD-Pruner.pdf) &nbsp;·&nbsp; [Supplement](docs/assets/AGD-Pruner-Supplement.pdf) &nbsp;·&nbsp; [Demos](#demo-videos) &nbsp;·&nbsp; [BibTeX](#citation)
+
+</div>
+
+## 📣 News
+
+- **[2026-12-01]** 🎉 **AGD-Pruner is accepted to AAAI 2027!**
+- **[2026-07-26]** We released the **initial code**, lightweight 10K-frame ranker checkpoints, and rollout demonstrations. The current implementation remains this initial release; the publication update adds the accepted paper and project page without changing the model code.
+
+## Overview
+
 AGD-Pruner is a release of **Action-Gradient-Distilled Visual Token Pruning** for Vision-Language-Action policies. The repository follows an official-code-plus method-patch layout: each backbone folder contains the corresponding official project code, our AGD-Pruner implementation, launch scripts, and one released 10K-frame ranker checkpoint.
+
+**Action importance, not just visual saliency.** We use a frozen VLA's action gradients as offline token-importance supervision and distill their ranking into a lightweight MLP. During deployment, the ranker selects action-relevant tokens **without online backpropagation**. View-adaptive allocation and spatial redundancy reduction preserve complementary visual evidence.
 
 <p align="left"><a href="figures/framework.jpg"><img src="figures/framework.jpg" alt="AGD-Pruner framework" width="1160"></a></p>
 
@@ -266,7 +299,7 @@ For PI0.5, retained prefix tokens keep their original prefix position ids, and a
 | CogACT VA on SIMPLER | 30% tokens | 63.0% | 127.0 ms | 1.32x |
 | Real Franka robot | 30% tokens | baseline-level | 329.3 ms | 1.35x |
 
-For the real Franka robot, latency is measured as server-side model compute time, excluding network communication and robot execution. AGD-Pruner reduces the unpruned latency from 444.6 ms to 329.3 ms at 70% visual-token pruning, while maintaining comparable task performance across four tabletop tasks.
+For the real Franka robot, latency is GPU-synchronized **end-to-end inference time**, including preprocessing, visual encoding, token ranking and selection, token gathering, model inference, and output post-processing; network communication and physical robot execution are excluded. AGD-Pruner reduces latency from **444.6 ms to 329.3 ms** at 70% visual-token pruning. Both settings achieve **105/120** successful trials across 12 language-conditioned tasks in four categories.
 
 ## Demo Videos
 
@@ -340,3 +373,21 @@ openvla-oft/AGD_PRUNER.md
 pi/AGD_PRUNER.md
 cogact/AGD_PRUNER.md
 ```
+
+## Citation
+
+If AGD-Pruner supports your research, please cite our paper:
+
+```bibtex
+@inproceedings{lan2027AGD-Pruner,
+  title={AGD-Pruner: Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models},
+  author={Xing Lan and Huiming He and Weifan Guan and Feiliang Ren and Tong Ning and Yuanguo Bi and Peisong Wang and Qinghao Hu},
+  booktitle={AAAI},
+  year={2027},
+  url={https://hehuiming123.github.io/AGD-Pruner/}
+}
+```
+
+## Acknowledgments
+
+Our implementation builds on [OpenVLA-OFT](https://github.com/moojink/openvla-oft), [OpenPI](https://github.com/Physical-Intelligence/openpi), and [CogACT](https://github.com/microsoft/CogACT). The project-page presentation is inspired by [VLANeXt](https://dravenalg.github.io/projects/VLANeXt/).

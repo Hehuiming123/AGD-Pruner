@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AGD-Pruner, accepted to AAAI 2027. Action-gradient-distilled visual token pruning for efficient vision-language-action models.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="AGD-Pruner | AAAI 2027">
+  <meta property="og:description" content="Preserve action-critical visual evidence. Accelerate robot policies with gradient-free inference.">
+  <meta property="og:image" content="https://hehuiming123.github.io/AGD-Pruner/assets/images/framework.jpg">
+  <meta property="og:url" content="https://hehuiming123.github.io/AGD-Pruner/">
+  <link rel="canonical" href="https://hehuiming123.github.io/AGD-Pruner/">
+  <title>AGD-Pruner | AAAI 2027</title>
+  <link rel="stylesheet" href="index.css">
+  <script src="assets/project-data.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#top">AGD<span>-Pruner</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a><a href="#citation">Citation</a>
+      </div>
+      <a class="resource primary nav-paper" href="assets/AGD-Pruner.pdf" target="_blank" rel="noopener"><img src="assets/icons/file-text.svg" alt="" width="18" height="18">Paper</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero shell" aria-labelledby="page-title">
+      <p class="eyebrow"><span class="venue">AAAI 2027</span> Accepted December 1, 2026</p>
+      <h1 id="page-title">AGD<span>-Pruner</span></h1>
+      <p class="subtitle">Action-Gradient-Distilled Visual Token Pruning<br class="desktop-break"> for Vision-Language-Action Models</p>
+      <p class="hero-description">Preserve action-critical visual evidence.<br>Accelerate robot policies without online backpropagation.</p>
+      <p class="authors" id="authors"></p>
+      <details class="affiliation-details" open><summary>Author affiliations</summary><div class="affiliations" id="affiliations"></div></details>
+      <p class="correspondence">* Sole corresponding author: <a href="mailto:huqinghao2014@ia.ac.cn">Qinghao Hu</a></p>
+      <div class="hero-actions">
+        <a class="resource primary" href="assets/AGD-Pruner.pdf" target="_blank" rel="noopener"><img src="assets/icons/file-text.svg" alt="" width="19" height="19">Paper</a>
+        <a class="resource" href="https://github.com/Hehuiming123/AGD-Pruner" target="_blank" rel="noopener"><img src="assets/icons/github.svg" alt="" width="19" height="19">Code</a>
+        <a class="resource" href="assets/AGD-Pruner-Supplement.pdf" target="_blank" rel="noopener"><img src="assets/icons/book-open.svg" alt="" width="19" height="19">Supplement</a>
+        <a class="resource" href="#demos"><img src="assets/icons/play.svg" alt="" width="19" height="19">Demos</a>
+        <a class="resource" href="#citation"><img src="assets/icons/quote.svg" alt="" width="19" height="19">BibTeX</a>
+      </div>
+    </section>
+
+    <section class="section-shell overview" id="overview" aria-labelledby="overview-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div><p class="kicker">Decision-aligned visual compression</p><h2 id="overview-title">Preserve actions.<br>Prune tokens.</h2></div>
+          <p>Visual saliency is not action importance. AGD-Pruner ranks visual tokens by their influence on robot actions, then distills this signal into a lightweight selector for fast, gradient-free inference.</p>
+        </div>
+        <div class="metrics">
+          <div><strong>70%</strong><span>Visual tokens removed</span></div>
+          <div><strong>1.56<span class="times">&times;</span></strong><span>LIBERO speedup &middot; OpenVLA-OFT</span></div>
+          <div><strong>+6.5<span class="unit"> pts</span></strong><span>SIMPLER VM vs. best pruning baseline</span></div>
+          <div><strong>1.35<span class="times">&times;</span></strong><span>Real-robot inference speedup</span></div>
+        </div>
+        <figure class="paper-figure teaser">
+          <a href="assets/images/long-horizon-masks.png" data-lightbox aria-label="Enlarge the simulated and real-robot retained-token visualizations"><img src="assets/images/long-horizon-masks.png" alt="Retained visual tokens on LIBERO tasks and a real Franka Clear green set rollout" width="4200" height="1326" fetchpriority="high"></a>
+          <figcaption>Action-adaptive visual evidence across simulated and real manipulation. Real-robot panels include external and wrist observations and their retained-token masks.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="news-band" aria-labelledby="news-title">
+      <div class="shell news-content"><h2 id="news-title">News</h2><ol>
+        <li><time datetime="2026-12-01">Dec 1, 2026</time><span><strong>AGD-Pruner is accepted to AAAI 2027.</strong></span></li>
+        <li><time datetime="2026-07-26">Jul 26, 2026</time><span>Initial implementation, lightweight ranker checkpoints, and robot demonstrations released.</span></li>
+      </ol></div>
+    </section>
+
+    <section class="section-shell abstract-section" aria-labelledby="abstract-title">
+      <div class="shell"><p class="kicker">The paper</p><h2 id="abstract-title">Abstract</h2><p class="abstract" id="abstract"></p></div>
+    </section>
+
+    <section class="section-shell soft-section" id="method" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="kicker">From offline gradients to online selection</p><h2 id="method-title">Action-sensitive ranking.<br>Efficient deployment.</h2></div><p>A frozen VLA provides action-gradient supervision offline. A small MLP learns relative token importance; view-adaptive budgets and spatial redundancy reduction guide inference-time selection.</p></div>
+        <figure class="paper-figure"><a href="assets/images/framework.jpg" data-lightbox aria-label="Enlarge the AGD-Pruner framework"><img src="assets/images/framework.jpg" alt="Three-stage AGD-Pruner framework: offline action-gradient label generation, pairwise token-ranker learning, and gradient-free token selection" width="3505" height="1717" loading="lazy"></a><figcaption>The expensive gradient signal is computed offline. Deployment uses only a forward ranker and token selection, with the VLA backbone frozen.</figcaption></figure>
+        <div class="method-steps">
+          <article><p class="kicker">Action-gradient supervision</p><h3>Measure what changes the action</h3><p>Self-Action Sensitivity probes the current policy-output direction. Expert-Residual Sensitivity provides complementary information about alignment with demonstrated actions.</p></article>
+          <article><p class="kicker">Ranking distillation</p><h3>Learn the relative order</h3><p>An MLP learns token ordering from offline sensitivity labels. Pairwise ranking matches the Top-K selection used during deployment, without updating the VLA policy.</p></article>
+          <article><p class="kicker">Inference-time pruning</p><h3>Keep complementary evidence</h3><p>View-adaptive allocation balances global and wrist observations. Spatial redundancy reduction discourages over-concentrated selections before tokens are physically gathered.</p></article>
+        </div>
+        <div class="section-heading validation-heading"><div><p class="kicker">Why action sensitivity?</p><h3>Lower action error before Ranker training</h3></div><p>Under matched token budgets, direct action-gradient selection produces lower action MSE than attention-based criteria. Taylor and exact-removal analyses further support the local sensitivity proxy.</p></div>
+        <figure class="paper-figure"><a href="assets/images/action-consistency.jpg" data-lightbox aria-label="Enlarge the motivation and action-MSE comparison"><img src="assets/images/action-consistency.jpg" alt="Action MSE comparisons across VLA backbones and visualizations of action-sensitive token selections" width="5208" height="1939" loading="lazy"></a><figcaption>Gradient selection evaluates the criterion without a learned Ranker. Distillation makes this decision-aligned signal practical at inference time.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section-shell" id="results" aria-labelledby="results-title">
+      <div class="shell">
+        <div class="section-heading"><div><p class="kicker">Simulation and physical deployment</p><h2 id="results-title">Less computation.<br>Action-critical evidence retained.</h2></div><p>Experiments span OpenVLA-OFT and pi0.5 on all four LIBERO suites, CogACT on SIMPLER, and a physical Franka robot. Reported results are drawn from the accepted manuscript.</p></div>
+        <div class="benchmark-header"><h3>LIBERO</h3><p>Success rate (%) across Spatial, Object, Goal, and LIBERO-10. Latency includes end-to-end inference.</p></div>
+        <div class="table-controls">
+          <div class="segmented" role="group" aria-label="VLA backbone"><button type="button" data-backbone="OpenVLA-OFT" aria-pressed="true">OpenVLA-OFT</button><button type="button" data-backbone="pi0.5" aria-pressed="false">pi0.5</button></div>
+          <div class="prune-control"><span>Tokens removed</span><div class="segmented" role="group" aria-label="Pruning ratio"><button type="button" data-pruning="30" aria-pressed="false">30%</button><button type="button" data-pruning="50" aria-pressed="false">50%</button><button type="button" data-pruning="70" aria-pressed="true">70%</button><button type="button" data-pruning="90" aria-pressed="false">90%</button></div></div>
+        </div>
+        <div class="table-scroll" tabindex="0" aria-label="LIBERO results"><table class="data-table" id="libero-table"><caption class="sr-only">LIBERO success rate, FLOPs, latency, and speedup</caption><thead><tr><th scope="col">Method</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">LIBERO-10</th><th scope="col">Average</th><th scope="col">FLOPs (T)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
+        <p class="table-note" id="libero-note" aria-live="polite"></p>
+
+        <div class="benchmark-block">
+          <div class="benchmark-header"><h3>SIMPLER &middot; CogACT</h3><p>AGD-Pruner removes 70% of visual tokens. Baselines retain their official default configurations; these are deployment comparisons, not FLOPs-matched operating points.</p></div>
+          <div class="segmented protocol-control" role="group" aria-label="SIMPLER evaluation protocol"><button type="button" data-protocol="Visual Matching" aria-pressed="true">Visual Matching</button><button type="button" data-protocol="Variant Aggregation" aria-pressed="false">Variant Aggregation</button></div>
+          <div class="table-scroll" tabindex="0" aria-label="SIMPLER results"><table class="data-table" id="simpler-table"><caption class="sr-only">SIMPLER success rate, FLOPs, latency, and speedup</caption><thead><tr><th scope="col">Method</th><th scope="col">Pick</th><th scope="col">Move</th><th scope="col">Drawer</th><th scope="col">Apple</th><th scope="col">Average</th><th scope="col">FLOPs (T)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
+        </div>
+
+        <div class="benchmark-block">
+          <div class="benchmark-header"><h3>Real-world Franka</h3><p>12 language-conditioned tasks, 120 rollouts per method, and 70% visual-token pruning. Both policies achieve 105 successful trials.</p></div>
+          <div class="table-scroll" tabindex="0" aria-label="Real-robot results"><table class="data-table" id="robot-table"><caption class="sr-only">Real-world Franka evaluation</caption><thead><tr><th scope="col">Method</th><th scope="col">Put Banana</th><th scope="col">Place Bowl</th><th scope="col">Place Cup</th><th scope="col">Clear Set</th><th scope="col">Total</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
+          <figure class="paper-figure real-mask-figure"><a href="assets/images/franka-masks.jpg" data-lightbox aria-label="Enlarge real-world Franka retained-token masks"><img src="assets/images/franka-masks.jpg" alt="Global and wrist observations with retained-token masks across real-world Franka manipulation tasks" width="3041" height="2498" loading="lazy"></a><figcaption>Real-robot retained-token masks under aggressive 90% pruning. Quantitative success and latency results above use 70% pruning.</figcaption></figure>
+        </div>
+
+        <details class="ablation-details"><summary><span>Supervision and selection ablations</span><img src="assets/icons/plus.svg" alt="" width="22" height="22"></summary><div class="details-content">
+          <div class="figure-pair"><figure class="paper-figure"><a href="assets/images/supervision-ablation.jpg" data-lightbox aria-label="Enlarge supervision ablations"><img src="assets/images/supervision-ablation.jpg" alt="Effects of gradient supervision and ranking losses on success rate" width="2876" height="1134" loading="lazy"></a><figcaption>Complementary gradient signals and ranking-based distillation.</figcaption></figure><figure class="paper-figure"><a href="assets/images/sensitivity-validation.jpg" data-lightbox aria-label="Enlarge sensitivity validation"><img src="assets/images/sensitivity-validation.jpg" alt="Taylor rank agreement and importance retention under exact single-token removal" width="3016" height="1079" loading="lazy"></a><figcaption>Local Taylor agreement and exact-removal importance retention.</figcaption></figure></div>
+          <div class="table-scroll" tabindex="0" aria-label="Selection component ablation"><table class="data-table" id="module-table"><caption class="sr-only">Selection module ablation</caption><thead><tr><th scope="col">Selection</th><th scope="col">30% pruning</th><th scope="col">50% pruning</th><th scope="col">70% pruning</th><th scope="col">90% pruning</th><th scope="col">Extra latency (ms)</th></tr></thead><tbody></tbody></table></div>
+          <p class="table-note">Success rates (%) and selector overhead from the manuscript's original implementation. Component-row overheads and the full-selector total follow the paper's reporting convention.</p>
+        </div></div>
+    </section>
+
+    <section class="section-shell soft-section" id="demos" aria-labelledby="demos-title">
+      <div class="shell"><div class="section-heading"><div><p class="kicker">Closed-loop robot manipulation</p><h2 id="demos-title">See AGD-Pruner in action.</h2></div><p>Released rollout demonstrations on real Franka hardware, all four LIBERO task suites, and SIMPLER manipulation tasks.</p></div>
+        <div class="segmented demo-control" role="group" aria-label="Demonstration platform"><button type="button" data-demo="franka" aria-pressed="true">Real robot</button><button type="button" data-demo="libero" aria-pressed="false">LIBERO</button><button type="button" data-demo="simpler" aria-pressed="false">SIMPLER</button></div>
+        <div class="video-grid" id="video-grid"></div>
+        <p class="release-note">The public repository currently contains the initial code release from July 26, 2026, including the released 10K-frame ranker checkpoints.</p>
+      </div>
+    </section>
+
+    <section class="section-shell citation-section" id="citation" aria-labelledby="citation-title">
+      <div class="shell"><div class="section-heading"><div><p class="kicker">AAAI 2027</p><h2 id="citation-title">Citation</h2></div><p>If AGD-Pruner supports your research, please cite our paper.</p></div>
+        <div class="citation-heading"><span>lan2027AGD-Pruner</span><button class="icon-button" id="copy-citation" type="button" aria-label="Copy BibTeX citation" title="Copy BibTeX"><img src="assets/icons/copy.svg" alt="" width="20" height="20"></button></div>
+        <pre><code id="bibtex">@inproceedings{lan2027AGD-Pruner,
+  title={AGD-Pruner: Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models},
+  author={Xing Lan and Huiming He and Weifan Guan and Feiliang Ren and Tong Ning and Yuanguo Bi and Peisong Wang and Qinghao Hu},
+  booktitle={AAAI},
+  year={2027},
+  url={https://hehuiming123.github.io/AGD-Pruner/}
+}</code></pre>
+        <p class="copy-status" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell site-footer"><div><a class="brand" href="#top">AGD<span>-Pruner</span></a><p>AAAI 2027 &middot; <a href="mailto:huqinghao2014@ia.ac.cn">Contact Qinghao Hu</a></p></div><p>Project-page layout inspired by <a href="https://dravenalg.github.io/projects/VLANeXt/" target="_blank" rel="noopener">VLANeXt</a>.</p></footer>
+  <dialog id="image-dialog" aria-label="Full-resolution figure"><button class="icon-button close-dialog" type="button" aria-label="Close figure" title="Close"><img src="assets/icons/x.svg" alt="" width="24" height="24"></button><img class="zoomed-image" alt=""></dialog>
+</body>
+</html>
