@@ -43,7 +43,8 @@ window.AGD_PROJECT = {
     {
       "name": "Qinghao Hu",
       "affiliation": 2,
-      "corresponding": true
+      "corresponding": true,
+      "url": "https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html"
     }
   ],
   "affiliations": {

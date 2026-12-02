@@ -7,12 +7,12 @@
 **AAAI 2027** &nbsp; | &nbsp; Accepted on **December 1, 2026**
 
 Xing Lan<sup>1</sup>, Huiming He<sup>1</sup>, Weifan Guan<sup>2</sup>, Feiliang Ren<sup>1</sup>,<br>
-Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, Qinghao Hu<sup>2,*</sup>
+Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)<sup>2,*</sup>
 
 <sup>1</sup> School of Computer Science and Engineering, Northeastern University<br>
 <sup>2</sup> Institute of Automation, Chinese Academy of Sciences<br>
 <sup>3</sup> Nanjing University of Science and Technology<br>
-<sup>*</sup> Sole corresponding author: [Qinghao Hu](mailto:huqinghao2014@ia.ac.cn)
+<sup>*</sup> Sole corresponding author: [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-25734d?style=flat-square)](https://aaai.org/conference/aaai/aaai-27/)
 [![Project Page](https://img.shields.io/badge/Project-Page-2468ba?style=flat-square)](https://hehuiming123.github.io/AGD-Pruner/)
