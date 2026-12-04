@@ -122,11 +122,9 @@ sup { font-size: .68em; line-height: 0; }
 .protocol-control { margin-bottom: 18px; }
 .benchmark-block { padding-top: 58px; margin-top: 58px; border-top: 1px solid var(--line); }
 .real-mask-figure { max-width: 900px; margin: 40px auto 0; }
-.ablation-details { margin-top: 55px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.ablation-details summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 0; cursor: pointer; list-style: none; font-size: 21px; font-weight: 650; }
-.ablation-details summary::-webkit-details-marker { display: none; }
-.ablation-details[open] summary > img { transform: rotate(45deg); }
-.details-content { padding-bottom: 25px; }
+.result-analysis { max-width: 1040px; margin: 22px 0 0; color: var(--muted); font-size: 16px; line-height: 1.8; }
+.result-analysis strong { color: var(--ink); font-weight: 650; }
+.result-analysis + .table-scroll { margin-top: 27px; }
 .figure-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px; margin-bottom: 27px; }
 .demo-control { margin-bottom: 25px; }
 .video-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 20px; }

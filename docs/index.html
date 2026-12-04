@@ -33,7 +33,7 @@
     <nav class="nav-shell" aria-label="Main navigation">
       <a class="brand" href="#top">AGD<span>-Pruner</span></a>
       <div class="nav-links">
-        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#demos">Demos</a><a href="#citation">Citation</a>
+        <a href="#demos">Demos</a><a href="#overview">Overview</a><a href="#method">Method</a><a href="#results">Results</a><a href="#citation">Citation</a>
       </div>
       <a class="resource primary nav-paper" href="assets/AGD-Pruner.pdf" target="_blank" rel="noopener"><img src="assets/icons/file-text.svg" alt="" width="18" height="18">Paper</a>
     </nav>
@@ -54,6 +54,14 @@
         <a class="resource" href="assets/AGD-Pruner-Supplement.pdf" target="_blank" rel="noopener"><img src="assets/icons/book-open.svg" alt="" width="19" height="19">Supplement</a>
         <a class="resource" href="#demos"><img src="assets/icons/play.svg" alt="" width="19" height="19">Demos</a>
         <a class="resource" href="#citation"><img src="assets/icons/quote.svg" alt="" width="19" height="19">BibTeX</a>
+      </div>
+    </section>
+
+    <section class="section-shell soft-section" id="demos" aria-labelledby="demos-title">
+      <div class="shell"><div class="section-heading"><div><p class="kicker">Closed-loop robot manipulation</p><h2 id="demos-title">See AGD-Pruner in action.</h2></div><p>Released rollout demonstrations on real Franka hardware, all four LIBERO task suites, and SIMPLER manipulation tasks.</p></div>
+        <div class="segmented demo-control" role="group" aria-label="Demonstration platform"><button type="button" data-demo="franka" aria-pressed="true">Real robot</button><button type="button" data-demo="libero" aria-pressed="false">LIBERO</button><button type="button" data-demo="simpler" aria-pressed="false">SIMPLER</button></div>
+        <div class="video-grid" id="video-grid"></div>
+        <p class="release-note">The public repository currently contains the initial code release from July 26, 2026, including the released 10K-frame ranker checkpoints.</p>
       </div>
     </section>
 
@@ -111,31 +119,31 @@
         </div>
         <div class="table-scroll" tabindex="0" aria-label="LIBERO results"><table class="data-table" id="libero-table"><caption class="sr-only">LIBERO success rate, FLOPs, latency, and speedup</caption><thead><tr><th scope="col">Method</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">LIBERO-10</th><th scope="col">Average</th><th scope="col">FLOPs (T)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
         <p class="table-note" id="libero-note" aria-live="polite"></p>
+        <p class="result-analysis">At 70% pruning, OpenVLA-OFT achieves <strong>95.2% success with a 1.56&times; speedup</strong>, compared with 95.1% success without pruning. The difference between selection criteria becomes clearer under tighter budgets: at 90% pruning, AGD-Pruner retains <strong>89.3%</strong> success, versus 78.6% for the strongest pruning baseline. However, aggressive pruning still reduces success relative to the unpruned policy.</p>
 
         <div class="benchmark-block">
           <div class="benchmark-header"><h3>SIMPLER &middot; CogACT</h3><p>AGD-Pruner removes 70% of visual tokens. Baselines retain their official default configurations; these are deployment comparisons, not FLOPs-matched operating points.</p></div>
           <div class="segmented protocol-control" role="group" aria-label="SIMPLER evaluation protocol"><button type="button" data-protocol="Visual Matching" aria-pressed="true">Visual Matching</button><button type="button" data-protocol="Variant Aggregation" aria-pressed="false">Variant Aggregation</button></div>
           <div class="table-scroll" tabindex="0" aria-label="SIMPLER results"><table class="data-table" id="simpler-table"><caption class="sr-only">SIMPLER success rate, FLOPs, latency, and speedup</caption><thead><tr><th scope="col">Method</th><th scope="col">Pick</th><th scope="col">Move</th><th scope="col">Drawer</th><th scope="col">Apple</th><th scope="col">Average</th><th scope="col">FLOPs (T)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
+          <p class="result-analysis">On single-view CogACT, AGD-Pruner achieves <strong>81.4% success in Visual Matching</strong> and <strong>63.0% in Variant Aggregation</strong>, exceeding the best pruning baseline by 6.5 and 2.2 percentage points, respectively. Variant Aggregation varies visual conditions, providing evidence of robustness beyond a single matched scene. These results compare complete deployment configurations, not token-selection quality at equal compute.</p>
         </div>
 
         <div class="benchmark-block">
           <div class="benchmark-header"><h3>Real-world Franka</h3><p>12 language-conditioned tasks, 120 rollouts per method, and 70% visual-token pruning. Both policies achieve 105 successful trials.</p></div>
           <div class="table-scroll" tabindex="0" aria-label="Real-robot results"><table class="data-table" id="robot-table"><caption class="sr-only">Real-world Franka evaluation</caption><thead><tr><th scope="col">Method</th><th scope="col">Put Banana</th><th scope="col">Place Bowl</th><th scope="col">Place Cup</th><th scope="col">Clear Set</th><th scope="col">Total</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
+          <p class="result-analysis">The pruned and unpruned policies use the same checkpoint, observations, instructions, object layouts, and action post-processing. Both achieve <strong>105/120 successful trials</strong>, while end-to-end inference latency falls from <strong>444.6 ms to 329.3 ms</strong>. This evaluates the efficiency gain on physical hardware without changing the underlying policy.</p>
           <figure class="paper-figure real-mask-figure"><a href="assets/images/franka-masks.jpg" data-lightbox aria-label="Enlarge real-world Franka retained-token masks"><img src="assets/images/franka-masks.jpg" alt="Global and wrist observations with retained-token masks across real-world Franka manipulation tasks" width="3041" height="2498" loading="lazy"></a><figcaption>Real-robot retained-token masks under aggressive 90% pruning. Quantitative success and latency results above use 70% pruning.</figcaption></figure>
         </div>
 
-        <details class="ablation-details"><summary><span>Supervision and selection ablations</span><img src="assets/icons/plus.svg" alt="" width="22" height="22"></summary><div class="details-content">
+        <section class="benchmark-block" id="ablations" aria-labelledby="ablations-title">
+          <div class="benchmark-header"><h3 id="ablations-title">Supervision and selection ablations</h3><p>OpenVLA-OFT on LIBERO. These experiments separate the contributions of the supervision signal, training objective, and inference-time selector.</p></div>
           <div class="figure-pair"><figure class="paper-figure"><a href="assets/images/supervision-ablation.jpg" data-lightbox aria-label="Enlarge supervision ablations"><img src="assets/images/supervision-ablation.jpg" alt="Effects of gradient supervision and ranking losses on success rate" width="2876" height="1134" loading="lazy"></a><figcaption>Complementary gradient signals and ranking-based distillation.</figcaption></figure><figure class="paper-figure"><a href="assets/images/sensitivity-validation.jpg" data-lightbox aria-label="Enlarge sensitivity validation"><img src="assets/images/sensitivity-validation.jpg" alt="Taylor rank agreement and importance retention under exact single-token removal" width="3016" height="1079" loading="lazy"></a><figcaption>Local Taylor agreement and exact-removal importance retention.</figcaption></figure></div>
+          <p class="result-analysis">Fusing Self-Action and Expert-Residual Sensitivity improves success over the stronger single signal by <strong>0.3&ndash;0.5 percentage points</strong> across pruning budgets. Moreover, pairwise ranking targets relative token order rather than exact scores: at 90% pruning it reaches <strong>89.3%</strong> success, compared with 85.5% for L1 regression and 82.4% for L2 regression.</p>
+          <p class="result-analysis">The fused sensitivity score has a <strong>0.821 Spearman correlation</strong> with its directional Taylor score. At 70% pruning, the fused label and learned Ranker retain <strong>91.3% and 89.8%</strong> of oracle Top-K importance, respectively, where oracle importance is measured by single-token removal. These analyses support a useful local proxy; they do not establish an exact guarantee for joint token deletion.</p>
           <div class="table-scroll" tabindex="0" aria-label="Selection component ablation"><table class="data-table" id="module-table"><caption class="sr-only">Selection module ablation</caption><thead><tr><th scope="col">Selection</th><th scope="col">30% pruning</th><th scope="col">50% pruning</th><th scope="col">70% pruning</th><th scope="col">90% pruning</th><th scope="col">Extra latency (ms)</th></tr></thead><tbody></tbody></table></div>
           <p class="table-note">Success rates (%) and selector overhead from the manuscript's original implementation. Component-row overheads and the full-selector total follow the paper's reporting convention.</p>
-        </div></div>
-    </section>
-
-    <section class="section-shell soft-section" id="demos" aria-labelledby="demos-title">
-      <div class="shell"><div class="section-heading"><div><p class="kicker">Closed-loop robot manipulation</p><h2 id="demos-title">See AGD-Pruner in action.</h2></div><p>Released rollout demonstrations on real Franka hardware, all four LIBERO task suites, and SIMPLER manipulation tasks.</p></div>
-        <div class="segmented demo-control" role="group" aria-label="Demonstration platform"><button type="button" data-demo="franka" aria-pressed="true">Real robot</button><button type="button" data-demo="libero" aria-pressed="false">LIBERO</button><button type="button" data-demo="simpler" aria-pressed="false">SIMPLER</button></div>
-        <div class="video-grid" id="video-grid"></div>
-        <p class="release-note">The public repository currently contains the initial code release from July 26, 2026, including the released 10K-frame ranker checkpoints.</p>
+          <p class="result-analysis">Ranker Top-K supplies most of the performance gain. View-adaptive allocation and spatial redundancy reduction add <strong>0.2&ndash;0.5 percentage points</strong> across budgets, reaching 89.3% rather than 88.8% at 90% pruning. Thus, the extra selection stages refine the learned ordering; their modest gains should be considered alongside the latency overhead reported above.</p>
+        </section>
       </div>
     </section>
 
