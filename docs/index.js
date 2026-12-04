@@ -50,6 +50,12 @@
     simpler: ['Pick Coke Can', 'Move Near', 'Open Close Drawer', 'Open Top Drawer and Place Apple']
   };
   const videoSizes = { franka: [904, 336], libero: [520, 256], simpler: [520, 256] };
+  const liberoInstructions = {
+    'LIBERO Spatial': 'Pick up the black bowl next to the cookie box and place it on the plate.',
+    'LIBERO Object': 'Pick up the orange juice and place it in the basket.',
+    'LIBERO Goal': 'Put the bowl on the plate.',
+    'LIBERO 10': 'Put the white mug on the left plate and put the yellow and white mug on the right plate.'
+  };
   function renderDemos() {
     $$('#video-grid video').forEach(video => video.pause());
     const [width, height] = videoSizes[state.demo];
@@ -57,7 +63,9 @@
       const fileName = encodeURIComponent(name);
       const source = `https://raw.githubusercontent.com/Hehuiming123/AGD-Pruner/main/demo_videos/${state.demo}/${fileName}.mp4`;
       const poster = `assets/posters/${state.demo}/${fileName}.jpg?v=20261204-3`;
-      return `<figure class="video-card"><video controls playsinline preload="metadata" width="${width}" height="${height}" style="aspect-ratio: ${width} / ${height}" poster="${poster}" aria-label="${escape(name)} AGD-Pruner demonstration"><source src="${source}" type="video/mp4"></video><figcaption>${escape(name)}</figcaption></figure>`;
+      const instruction = liberoInstructions[name];
+      const caption = instruction ? `<span class="demo-suite">${escape(name)}</span>${escape(instruction)}` : escape(name);
+      return `<figure class="video-card"><video controls playsinline preload="metadata" width="${width}" height="${height}" style="aspect-ratio: ${width} / ${height}" poster="${poster}" aria-label="${escape(instruction || name)} AGD-Pruner demonstration"><source src="${source}" type="video/mp4"></video><figcaption>${caption}</figcaption></figure>`;
     }).join('');
   }
   connectControls('data-demo', value => { state.demo = value; renderDemos(); });
