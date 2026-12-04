@@ -49,13 +49,15 @@
     libero: ['LIBERO Spatial', 'LIBERO Object', 'LIBERO Goal', 'LIBERO 10'],
     simpler: ['Pick Coke Can', 'Move Near', 'Open Close Drawer', 'Open Top Drawer and Place Apple']
   };
+  const videoSizes = { franka: [904, 336], libero: [520, 256], simpler: [520, 256] };
   function renderDemos() {
     $$('#video-grid video').forEach(video => video.pause());
+    const [width, height] = videoSizes[state.demo];
     $('#video-grid').innerHTML = demos[state.demo].map(name => {
       const fileName = encodeURIComponent(name);
       const source = `https://raw.githubusercontent.com/Hehuiming123/AGD-Pruner/main/demo_videos/${state.demo}/${fileName}.mp4`;
-      const poster = `assets/posters/${state.demo}/${fileName}.jpg`;
-      return `<figure class="video-card"><video controls playsinline preload="none" poster="${poster}" aria-label="${escape(name)} AGD-Pruner demonstration"><source src="${source}" type="video/mp4"></video><figcaption>${escape(name)}</figcaption></figure>`;
+      const poster = `assets/posters/${state.demo}/${fileName}.jpg?v=20261204-3`;
+      return `<figure class="video-card"><video controls playsinline preload="metadata" width="${width}" height="${height}" style="aspect-ratio: ${width} / ${height}" poster="${poster}" aria-label="${escape(name)} AGD-Pruner demonstration"><source src="${source}" type="video/mp4"></video><figcaption>${escape(name)}</figcaption></figure>`;
     }).join('');
   }
   connectControls('data-demo', value => { state.demo = value; renderDemos(); });
