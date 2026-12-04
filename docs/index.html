@@ -42,7 +42,7 @@
   <main id="top">
     <section class="hero shell" aria-labelledby="page-title">
       <p class="eyebrow"><span class="venue">AAAI 2027</span> Accepted December 1, 2026</p>
-      <h1 id="page-title">AGD<span>-Pruner</span></h1>
+      <div class="hero-identity"><a class="project-logo" href="assets/images/AGD-Pruner.png" target="_blank" rel="noopener" aria-label="View the full-resolution AGD-Pruner logo"><img src="assets/images/AGD-Pruner.png" alt="AGD-Pruner logo" width="1536" height="1024" fetchpriority="high"></a><h1 id="page-title">AGD<span>-Pruner</span></h1></div>
       <p class="subtitle">Action-Gradient-Distilled Visual Token Pruning<br class="desktop-break"> for Vision-Language-Action Models</p>
       <p class="hero-description">Preserve action-critical visual evidence.<br>Accelerate robot policies without online backpropagation.</p>
       <p class="authors" id="authors"></p>
@@ -74,7 +74,7 @@
         <div class="metrics">
           <div><strong>70%</strong><span>Visual tokens removed</span></div>
           <div><strong>1.56<span class="times">&times;</span></strong><span>LIBERO speedup &middot; OpenVLA-OFT</span></div>
-          <div><strong>+6.5<span class="unit"> pts</span></strong><span>SIMPLER VM vs. best pruning baseline</span></div>
+          <div><strong>+6.5<span class="unit">%</span></strong><span>SIMPLER VM vs. best pruning baseline</span></div>
           <div><strong>1.35<span class="times">&times;</span></strong><span>Real-robot inference speedup</span></div>
         </div>
         <figure class="paper-figure teaser">
@@ -119,30 +119,30 @@
         </div>
         <div class="table-scroll" tabindex="0" aria-label="LIBERO results"><table class="data-table" id="libero-table"><caption class="sr-only">LIBERO success rate, FLOPs, latency, and speedup</caption><thead><tr><th scope="col">Method</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">LIBERO-10</th><th scope="col">Average</th><th scope="col">FLOPs (T)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
         <p class="table-note" id="libero-note" aria-live="polite"></p>
-        <p class="result-analysis">At 70% pruning, OpenVLA-OFT achieves <strong>95.2% success with a 1.56&times; speedup</strong>, compared with 95.1% success without pruning. The difference between selection criteria becomes clearer under tighter budgets: at 90% pruning, AGD-Pruner retains <strong>89.3%</strong> success, versus 78.6% for the strongest pruning baseline. However, aggressive pruning still reduces success relative to the unpruned policy.</p>
+        <p class="result-analysis">At 70% pruning, OpenVLA-OFT retains <strong>95.2% success with a 1.56&times; speedup</strong>. At 90%, it achieves <strong>89.3%</strong> versus 78.6% for the strongest pruning baseline, showing a larger advantage under tighter token budgets.</p>
 
         <div class="benchmark-block">
           <div class="benchmark-header"><h3>SIMPLER &middot; CogACT</h3><p>AGD-Pruner removes 70% of visual tokens. Baselines retain their official default configurations; these are deployment comparisons, not FLOPs-matched operating points.</p></div>
           <div class="segmented protocol-control" role="group" aria-label="SIMPLER evaluation protocol"><button type="button" data-protocol="Visual Matching" aria-pressed="true">Visual Matching</button><button type="button" data-protocol="Variant Aggregation" aria-pressed="false">Variant Aggregation</button></div>
           <div class="table-scroll" tabindex="0" aria-label="SIMPLER results"><table class="data-table" id="simpler-table"><caption class="sr-only">SIMPLER success rate, FLOPs, latency, and speedup</caption><thead><tr><th scope="col">Method</th><th scope="col">Pick</th><th scope="col">Move</th><th scope="col">Drawer</th><th scope="col">Apple</th><th scope="col">Average</th><th scope="col">FLOPs (T)</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
-          <p class="result-analysis">On single-view CogACT, AGD-Pruner achieves <strong>81.4% success in Visual Matching</strong> and <strong>63.0% in Variant Aggregation</strong>, exceeding the best pruning baseline by 6.5 and 2.2 percentage points, respectively. Variant Aggregation varies visual conditions, providing evidence of robustness beyond a single matched scene. These results compare complete deployment configurations, not token-selection quality at equal compute.</p>
+          <p class="result-analysis">Single-view CogACT reaches <strong>81.4% success in Visual Matching</strong> and <strong>63.0% in Variant Aggregation</strong>, exceeding the best pruning baseline by 6.5% and 2.2%, respectively. Variant Aggregation further supports robustness to visual shifts.</p>
         </div>
 
         <div class="benchmark-block">
           <div class="benchmark-header"><h3>Real-world Franka</h3><p>12 language-conditioned tasks, 120 rollouts per method, and 70% visual-token pruning. Both policies achieve 105 successful trials.</p></div>
           <div class="table-scroll" tabindex="0" aria-label="Real-robot results"><table class="data-table" id="robot-table"><caption class="sr-only">Real-world Franka evaluation</caption><thead><tr><th scope="col">Method</th><th scope="col">Put Banana</th><th scope="col">Place Bowl</th><th scope="col">Place Cup</th><th scope="col">Clear Set</th><th scope="col">Total</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
-          <p class="result-analysis">The pruned and unpruned policies use the same checkpoint, observations, instructions, object layouts, and action post-processing. Both achieve <strong>105/120 successful trials</strong>, while end-to-end inference latency falls from <strong>444.6 ms to 329.3 ms</strong>. This evaluates the efficiency gain on physical hardware without changing the underlying policy.</p>
+          <p class="result-analysis">With the same checkpoint and evaluation settings, both policies achieve <strong>105/120 successful trials</strong>. End-to-end latency falls from <strong>444.6 ms to 329.3 ms</strong>, giving a 1.35&times; speedup on physical hardware.</p>
           <figure class="paper-figure real-mask-figure"><a href="assets/images/franka-masks.jpg" data-lightbox aria-label="Enlarge real-world Franka retained-token masks"><img src="assets/images/franka-masks.jpg" alt="Global and wrist observations with retained-token masks across real-world Franka manipulation tasks" width="3041" height="2498" loading="lazy"></a><figcaption>Real-robot retained-token masks under aggressive 90% pruning. Quantitative success and latency results above use 70% pruning.</figcaption></figure>
         </div>
 
         <section class="benchmark-block" id="ablations" aria-labelledby="ablations-title">
           <div class="benchmark-header"><h3 id="ablations-title">Supervision and selection ablations</h3><p>OpenVLA-OFT on LIBERO. These experiments separate the contributions of the supervision signal, training objective, and inference-time selector.</p></div>
           <div class="figure-pair"><figure class="paper-figure"><a href="assets/images/supervision-ablation.jpg" data-lightbox aria-label="Enlarge supervision ablations"><img src="assets/images/supervision-ablation.jpg" alt="Effects of gradient supervision and ranking losses on success rate" width="2876" height="1134" loading="lazy"></a><figcaption>Complementary gradient signals and ranking-based distillation.</figcaption></figure><figure class="paper-figure"><a href="assets/images/sensitivity-validation.jpg" data-lightbox aria-label="Enlarge sensitivity validation"><img src="assets/images/sensitivity-validation.jpg" alt="Taylor rank agreement and importance retention under exact single-token removal" width="3016" height="1079" loading="lazy"></a><figcaption>Local Taylor agreement and exact-removal importance retention.</figcaption></figure></div>
-          <p class="result-analysis">Fusing Self-Action and Expert-Residual Sensitivity improves success over the stronger single signal by <strong>0.3&ndash;0.5 percentage points</strong> across pruning budgets. Moreover, pairwise ranking targets relative token order rather than exact scores: at 90% pruning it reaches <strong>89.3%</strong> success, compared with 85.5% for L1 regression and 82.4% for L2 regression.</p>
-          <p class="result-analysis">The fused sensitivity score has a <strong>0.821 Spearman correlation</strong> with its directional Taylor score. At 70% pruning, the fused label and learned Ranker retain <strong>91.3% and 89.8%</strong> of oracle Top-K importance, respectively, where oracle importance is measured by single-token removal. These analyses support a useful local proxy; they do not establish an exact guarantee for joint token deletion.</p>
+          <p class="result-analysis">Dual-gradient fusion adds <strong>0.3&ndash;0.5%</strong> over the stronger single signal. At 90% pruning, pairwise ranking reaches <strong>89.3%</strong> success, versus 85.5% with L1 and 82.4% with L2 regression.</p>
+          <p class="result-analysis">Fused scores correlate with directional Taylor scores (Spearman <strong>0.821</strong>). At 70% pruning, fused labels and the Ranker retain <strong>91.3% and 89.8%</strong> of single-token-removal oracle Top-K importance, supporting the local sensitivity proxy.</p>
           <div class="table-scroll" tabindex="0" aria-label="Selection component ablation"><table class="data-table" id="module-table"><caption class="sr-only">Selection module ablation</caption><thead><tr><th scope="col">Selection</th><th scope="col">30% pruning</th><th scope="col">50% pruning</th><th scope="col">70% pruning</th><th scope="col">90% pruning</th><th scope="col">Extra latency (ms)</th></tr></thead><tbody></tbody></table></div>
           <p class="table-note">Success rates (%) and selector overhead from the manuscript's original implementation. Component-row overheads and the full-selector total follow the paper's reporting convention.</p>
-          <p class="result-analysis">Ranker Top-K supplies most of the performance gain. View-adaptive allocation and spatial redundancy reduction add <strong>0.2&ndash;0.5 percentage points</strong> across budgets, reaching 89.3% rather than 88.8% at 90% pruning. Thus, the extra selection stages refine the learned ordering; their modest gains should be considered alongside the latency overhead reported above.</p>
+          <p class="result-analysis">Ranker Top-K supplies most of the gain; view and spatial selection add <strong>0.2&ndash;0.5%</strong>. At 90% pruning, full selection raises success from 88.8% to <strong>89.3%</strong>, with the latency overhead reported above.</p>
         </section>
       </div>
     </section>

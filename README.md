@@ -1,5 +1,7 @@
 <div align="center">
 
+<a href="docs/assets/images/AGD-Pruner.png"><img src="docs/assets/images/AGD-Pruner.png" alt="AGD-Pruner logo" width="240"></a>
+
 # AGD-Pruner
 
 ### Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models
