@@ -12,7 +12,7 @@ Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qingha
 <sup>1</sup> School of Computer Science and Engineering, Northeastern University<br>
 <sup>2</sup> Institute of Automation, Chinese Academy of Sciences<br>
 <sup>3</sup> Nanjing University of Science and Technology<br>
-<sup>*</sup> Sole corresponding author: [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)
+<sup>*</sup> Corresponding author: [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-25734d?style=flat-square)](https://aaai.org/conference/aaai/aaai-27/)
 [![Project Page](https://img.shields.io/badge/Project-Page-2468ba?style=flat-square)](https://hehuiming123.github.io/AGD-Pruner/)
