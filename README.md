@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="docs/assets/images/AGD-Pruner.png"><img src="docs/assets/images/AGD-Pruner.png" alt="AGD-Pruner logo" width="240"></a>
+<a href="docs/assets/images/AGD-Pruner.png"><img src="docs/assets/images/AGD-Pruner.png" alt="AGD-Pruner logo" width="480"></a>
 
 # AGD-Pruner
 
