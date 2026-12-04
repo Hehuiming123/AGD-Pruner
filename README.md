@@ -1,8 +1,6 @@
 <div align="center">
 
-<a href="docs/assets/images/AGD-Pruner.png"><img src="docs/assets/images/AGD-Pruner.png" alt="AGD-Pruner logo" width="480"></a>
-
-# AGD-Pruner
+<h1 align="center"><a href="docs/assets/images/AGD-Pruner.png"><img src="docs/assets/images/AGD-Pruner-heading.svg" alt="AGD-Pruner" width="800"></a></h1>
 
 ### Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models
 
