@@ -2,7 +2,7 @@
 
 <h1 align="center"><a href="docs/assets/images/AGD-Pruner.png"><img src="docs/assets/images/AGD-Pruner-heading.svg" alt="AGD-Pruner" width="800"></a></h1>
 
-### Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models
+### AGD-Pruner: Action-Gradient-Distilled Visual Token Pruning for Vision-Language-Action Models
 
 **AAAI 2027** &nbsp; | &nbsp; Accepted on **December 1, 2026**
 
