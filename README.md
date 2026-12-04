@@ -17,10 +17,9 @@ Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qingha
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-25734d?style=flat-square)](https://aaai.org/conference/aaai/aaai-27/)
 [![Project Page](https://img.shields.io/badge/Project-Page-2468ba?style=flat-square)](https://hehuiming123.github.io/AGD-Pruner/)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b53147?style=flat-square)](docs/assets/AGD-Pruner.pdf)
-[![Supplement](https://img.shields.io/badge/Supplement-PDF-687584?style=flat-square)](docs/assets/AGD-Pruner-Supplement.pdf)
 [![Code release](https://img.shields.io/badge/Initial%20Code-2026--07--26-586673?style=flat-square)](#news)
 
-[Project Page](https://hehuiming123.github.io/AGD-Pruner/) &nbsp;·&nbsp; [Paper](docs/assets/AGD-Pruner.pdf) &nbsp;·&nbsp; [Supplement](docs/assets/AGD-Pruner-Supplement.pdf) &nbsp;·&nbsp; [Demos](#demo-videos) &nbsp;·&nbsp; [BibTeX](#citation)
+[Project Page](https://hehuiming123.github.io/AGD-Pruner/) &nbsp;·&nbsp; [Paper](docs/assets/AGD-Pruner.pdf) &nbsp;·&nbsp; [Demos](#demo-videos) &nbsp;·&nbsp; [BibTeX](#citation)
 
 </div>
 
