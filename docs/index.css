@@ -59,15 +59,12 @@ sup { font-size: .68em; line-height: 0; }
 .author { display: inline-block; white-space: nowrap; }
 .author sup { margin-left: 2px; color: var(--blue); }
 .institution-emblems { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 10px auto 16px; }
-.institution-emblems img { width: 64px; height: 64px; object-fit: contain; flex: 0 1 64px; min-width: 0; }
+.institution-emblems img { width: 72px; height: 72px; object-fit: contain; flex: 0 1 72px; min-width: 0; }
 @media (max-width: 460px) {
   .institution-emblems { gap: 9px; }
-  .institution-emblems img { width: 48px; height: 48px; flex-basis: 48px; }
+  .institution-emblems img { width: 52px; height: 52px; flex-basis: 52px; }
 }
-.affiliation-details { margin: 0; }
-.affiliation-details > summary { display: none; }
-.affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 18px; margin: 0 auto 7px; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.affiliations span { display: block; }
+.affiliations { display: grid; gap: 3px; max-width: 920px; margin: 0 auto 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .affiliations sup { color: var(--blue); margin-right: 4px; }
 .correspondence { margin-bottom: 0; font-size: 14px; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; }
@@ -180,9 +177,7 @@ sup { font-size: .68em; line-height: 0; }
   .subtitle { font-size: 23px; line-height: 1.35; margin-bottom: 18px; }
   .desktop-break { display: none; }
   .authors { margin-bottom: 12px; font-size: 15px; line-height: 1.9; }
-  .affiliation-details { margin-bottom: 9px; font-size: 14px; }
-  .affiliation-details > summary { display: list-item; width: fit-content; margin-inline: auto; color: var(--blue); cursor: pointer; }
-  .affiliations { padding-top: 9px; gap: 6px; font-size: 13px; }
+  .affiliations { gap: 5px; font-size: 13px; }
   .correspondence { font-size: 13px; }
   .hero-actions { gap: 7px; margin-top: 19px; }
   .hero-actions .resource { padding: 8px 13px; min-height: 40px; font-size: 13px; }

@@ -10,11 +10,6 @@
   $('#authors').innerHTML = project.authors.map((author, index) => `<span class="author">${author.url ? `<a href="${escape(author.url)}" target="_blank" rel="noopener">${escape(author.name)}</a>` : escape(author.name)}<sup>${escape(author.affiliation)}${author.corresponding ? ',*' : ''}</sup>${index < project.authors.length - 1 ? ',' : ''}</span>`).join(' ');
   $('#affiliations').innerHTML = Object.entries(project.affiliations).map(([id, text]) => `<span><sup>${id}</sup>${escape(text)}</span>`).join('');
   $('#abstract').textContent = project.abstract;
-  const affiliationDetails = $('.affiliation-details');
-  const narrow = window.matchMedia('(max-width: 760px)');
-  const updateAffiliations = () => { affiliationDetails.open = !narrow.matches; };
-  narrow.addEventListener('change', updateAffiliations);
-  updateAffiliations();
 
   function rowHTML(row, maxima) {
     const values = [...row.success.map(value => value.toFixed(1)), row.flops.toFixed(3), row.latency.toFixed(1), `${row.speedup.toFixed(2)}&times;`];
