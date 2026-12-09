@@ -10,11 +10,11 @@ Xing Lan<sup>1,4,5</sup>, Huiming He<sup>1</sup>, Weifan Guan<sup>2</sup>, Feili
 Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)<sup>2,*</sup>
 
 <p align="center">
-  <img src="docs/assets/institutions/neu.png" alt="Northeastern University emblem" width="49" height="49">&ensp;
-  <img src="docs/assets/institutions/casia.png" alt="Institute of Automation, CAS emblem" width="49" height="49">&ensp;
-  <img src="docs/assets/institutions/njust.png" alt="Nanjing University of Science and Technology emblem" width="49" height="49">&ensp;
-  <img src="docs/assets/institutions/jlu.png" alt="Jilin University emblem" width="49" height="49">&ensp;
-  <img src="docs/assets/institutions/nju.png" alt="Nanjing University emblem" width="49" height="49">
+  <img src="docs/assets/institutions/neu.png" alt="Northeastern University emblem" width="56" height="56">&ensp;
+  <img src="docs/assets/institutions/casia.png" alt="Institute of Automation, CAS emblem" width="56" height="56">&ensp;
+  <img src="docs/assets/institutions/njust.png" alt="Nanjing University of Science and Technology emblem" width="56" height="56">&ensp;
+  <img src="docs/assets/institutions/jlu.png" alt="Jilin University emblem" width="56" height="56">&ensp;
+  <img src="docs/assets/institutions/nju.png" alt="Nanjing University emblem" width="56" height="56">
 </p>
 
 <sup>1</sup> School of Computer Science and Engineering, Northeastern University<br>
