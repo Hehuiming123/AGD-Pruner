@@ -7,7 +7,7 @@
   const state = { backbone: 'OpenVLA-OFT', pruning: 70, protocol: 'Visual Matching', demo: 'franka' };
   const escape = (value) => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 
-  $('#authors').innerHTML = project.authors.map((author, index) => `<span class="author">${author.url ? `<a href="${escape(author.url)}" target="_blank" rel="noopener">${escape(author.name)}</a>` : escape(author.name)}<sup>${author.affiliation}${author.corresponding ? ',*' : ''}</sup>${index < project.authors.length - 1 ? ',' : ''}</span>`).join(' ');
+  $('#authors').innerHTML = project.authors.map((author, index) => `<span class="author">${author.url ? `<a href="${escape(author.url)}" target="_blank" rel="noopener">${escape(author.name)}</a>` : escape(author.name)}<sup>${escape(author.affiliation)}${author.corresponding ? ',*' : ''}</sup>${index < project.authors.length - 1 ? ',' : ''}</span>`).join(' ');
   $('#affiliations').innerHTML = Object.entries(project.affiliations).map(([id, text]) => `<span><sup>${id}</sup>${escape(text)}</span>`).join('');
   $('#abstract').textContent = project.abstract;
   const affiliationDetails = $('.affiliation-details');

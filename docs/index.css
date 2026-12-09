@@ -58,6 +58,12 @@ sup { font-size: .68em; line-height: 0; }
 .authors { max-width: 1090px; margin: 0 auto 13px; font-size: 17px; line-height: 1.9; }
 .author { display: inline-block; white-space: nowrap; }
 .author sup { margin-left: 2px; color: var(--blue); }
+.institution-emblems { display: flex; justify-content: center; align-items: center; gap: 16px; margin: 10px auto 16px; }
+.institution-emblems img { width: 56px; height: 56px; object-fit: contain; flex: 0 1 56px; min-width: 0; }
+@media (max-width: 460px) {
+  .institution-emblems { gap: 9px; }
+  .institution-emblems img { width: 44px; height: 44px; flex-basis: 44px; }
+}
 .affiliation-details { margin: 0; }
 .affiliation-details > summary { display: none; }
 .affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px 18px; margin: 0 auto 7px; color: var(--muted); font-size: 14px; line-height: 1.6; }

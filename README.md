@@ -6,12 +6,22 @@
 
 **AAAI 2027** &nbsp; | &nbsp; Accepted on **December 1, 2026**
 
-Xing Lan<sup>1</sup>, Huiming He<sup>1</sup>, Weifan Guan<sup>2</sup>, Feiliang Ren<sup>1</sup>,<br>
+Xing Lan<sup>1,4,5</sup>, Huiming He<sup>1</sup>, Weifan Guan<sup>2</sup>, Feiliang Ren<sup>1</sup>,<br>
 Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)<sup>2,*</sup>
+
+<p align="center">
+  <img src="docs/assets/institutions/neu.png" alt="Northeastern University emblem" width="49" height="49">&ensp;
+  <img src="docs/assets/institutions/casia.png" alt="Institute of Automation, CAS emblem" width="49" height="49">&ensp;
+  <img src="docs/assets/institutions/njust.png" alt="Nanjing University of Science and Technology emblem" width="49" height="49">&ensp;
+  <img src="docs/assets/institutions/jlu.png" alt="Jilin University emblem" width="49" height="49">&ensp;
+  <img src="docs/assets/institutions/nju.png" alt="Nanjing University emblem" width="49" height="49">
+</p>
 
 <sup>1</sup> School of Computer Science and Engineering, Northeastern University<br>
 <sup>2</sup> Institute of Automation, Chinese Academy of Sciences<br>
 <sup>3</sup> Nanjing University of Science and Technology<br>
+<sup>4</sup> Key Laboratory of Symbolic Computation and Knowledge Engineering of Ministry of Education, Jilin University<br>
+<sup>5</sup> State Key Lab. of Novel Software Technology, Nanjing University<br>
 <sup>*</sup> Corresponding author: [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-25734d?style=flat-square)](https://aaai.org/conference/aaai/aaai-27/)
