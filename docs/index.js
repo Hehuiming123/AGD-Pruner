@@ -37,7 +37,7 @@
   renderLibero();
   renderSimpler();
   $('#robot-table tbody').innerHTML = project.realRobot.map(row => `<tr class="${row.method === 'AGD-Pruner' ? 'ours' : ''}"><th scope="row">${escape(row.method)}</th>${row.successes.map(value => `<td>${value}/30</td>`).join('')}<td>${row.successes.reduce((sum, value) => sum + value, 0)}/120</td><td>${row.latency.toFixed(1)}</td><td>${row.speedup.toFixed(2)}&times;</td></tr>`).join('');
-  $('#module-table tbody').innerHTML = project.modules.map(row => `<tr class="${row.method.startsWith('Full') ? 'ours' : ''}"><th scope="row">${escape(row.method)}</th>${row.success.map(value => `<td>${value.toFixed(1)}</td>`).join('')}<td>+${row.extraLatency.toFixed(1)}</td></tr>`).join('');
+  $('#module-table tbody').innerHTML = project.modules.map(row => `<tr class="${row.method.startsWith('Full') ? 'ours' : ''}"><th scope="row">${escape(row.method)}</th>${row.success.map(value => `<td>${value.toFixed(1)}</td>`).join('')}<td>${row.selectorOverhead.toFixed(1)}</td></tr>`).join('');
 
   const demos = {
     franka: ['Clear green set', 'Put banana in blue bowl', 'Place blue bowl on blue plate', 'Place blue cup on blue plate'],

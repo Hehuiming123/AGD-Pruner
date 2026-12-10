@@ -954,7 +954,7 @@ window.AGD_PROJECT = {
         94.8,
         88.8
       ],
-      "extraLatency": 0.9
+      "selectorOverhead": 0.9
     },
     {
       "method": "+ View-adaptive",
@@ -964,7 +964,7 @@ window.AGD_PROJECT = {
         95.0,
         89.0
       ],
-      "extraLatency": 0.2
+      "selectorOverhead": 1.1
     },
     {
       "method": "+ Spatial reduction",
@@ -974,7 +974,7 @@ window.AGD_PROJECT = {
         95.1,
         89.1
       ],
-      "extraLatency": 2.0
+      "selectorOverhead": 2.9
     },
     {
       "method": "Full AGD-Pruner",
@@ -984,7 +984,7 @@ window.AGD_PROJECT = {
         95.2,
         89.3
       ],
-      "extraLatency": 3.1
+      "selectorOverhead": 3.1
     }
   ],
   "abstract": "Vision-Language-Action (VLA) models map multimodal inputs to robot actions, yet multi-view observations and multimodal backbones incur high inference costs. Existing visual token pruning methods inherit VLM/LLM criteria and rank tokens by semantic relevance or attention saliency. These criteria can discard action-critical tokens and amplify closed-loop policy errors. We propose AGD-Pruner, formulating VLA pruning as decision-aligned visual token retention to preserve action decision consistency between pruned and unpruned policies under limited visual budgets. We propose an action-gradient sensitivity formulation based on first-order Taylor analysis, linking token perturbations to action-space objective changes and making action-loss gradients a practical proxy for token sensitivity. Based on this link, we propose Self-Action Sensitivity and Expert-Residual Sensitivity to measure sensitivity along the current policy action and policy-expert residual directions, respectively. Their fusion preserves policy responses, improves alignment with expert actions, and reduces action deviation under a fixed budget. Because online gradients are costly for real-time control, we propose an MLP-based token ranker that distills the fused sensitivity ordering. The ranker uses current policy input to predict a reusable prior for gradient-sensitivity ranking, enabling low-cost, gradient-free pruning. We also propose sensitivity-guided view-adaptive allocation and spatial redundancy reduction to preserve complementary multi-view evidence and help selected tokens cover action-related evidence across the scene. On LIBERO, AGD-Pruner shows notable success-rate gains over strong baselines on both OpenVLA-OFT and pi0.5, with 1.56x and 1.30x speedups. On SIMPLER, it gains 6.5% and 2.2% on Visual Matching and Variant Aggregation, with 1.30x and 1.32x speedups. Real-world Franka tests show about 1.35x acceleration with performance close to the unpruned policy."

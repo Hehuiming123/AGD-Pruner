@@ -19,13 +19,13 @@
   <meta name="citation_pdf_url" content="https://hehuiming123.github.io/AGD-Pruner/assets/AGD-Pruner.pdf">
   <meta property="og:title" content="AGD-Pruner | AAAI 2027">
   <meta property="og:description" content="Preserve action-critical visual evidence. Accelerate robot policies with gradient-free inference.">
-  <meta property="og:image" content="https://hehuiming123.github.io/AGD-Pruner/assets/images/framework.jpg">
+  <meta property="og:image" content="https://hehuiming123.github.io/AGD-Pruner/assets/paper-figures/fig2.png">
   <meta property="og:url" content="https://hehuiming123.github.io/AGD-Pruner/">
   <link rel="canonical" href="https://hehuiming123.github.io/AGD-Pruner/">
   <title>AGD-Pruner | AAAI 2027</title>
-  <link rel="stylesheet" href="index.css?v=20261210-3">
-  <script src="assets/project-data.js?v=20261210" defer></script>
-  <script src="index.js?v=20261210-3" defer></script>
+  <link rel="stylesheet" href="index.css?v=20261210-paper-figures">
+  <script src="assets/project-data.js?v=20261210-paper-figures" defer></script>
+  <script src="index.js?v=20261210-paper-figures" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#overview">Skip to content</a>
@@ -82,9 +82,9 @@
           <div><strong>+6.5<span class="unit">%</span></strong><span>SIMPLER VM vs. best pruning baseline</span></div>
           <div><strong>1.35<span class="times">&times;</span></strong><span>Real-robot inference speedup</span></div>
         </div>
-        <figure class="paper-figure teaser">
-          <a href="assets/images/long-horizon-masks.png" data-lightbox aria-label="Enlarge the simulated and real-robot retained-token visualizations"><img src="assets/images/long-horizon-masks.png" alt="Retained visual tokens on LIBERO tasks and a real Franka Clear green set rollout" width="4200" height="1326" fetchpriority="high"></a>
-          <figcaption>Action-adaptive visual evidence across simulated and real manipulation. Real-robot panels include external and wrist observations and their retained-token masks.</figcaption>
+        <figure class="paper-figure teaser" id="figure-5">
+          <a href="assets/paper-figures/fig5.png" data-lightbox aria-label="Enlarge Figure 5, the simulated and real-robot retained-token visualizations"><img src="assets/paper-figures/fig5.png" alt="Two LIBERO rollouts and a Franka Clear green set rollout with retained-token masks" width="2304" height="728" fetchpriority="high"></a>
+          <figcaption><strong>Figure 5.</strong> At 90% pruning on LIBERO (a&ndash;b), retained tokens shift from object and target context to gripper contact. The Franka Clear green set rollout (c) shows external and wrist observations alongside their masks.</figcaption>
         </figure>
       </div>
     </section>
@@ -103,14 +103,20 @@
     <section class="section-shell soft-section" id="method" aria-labelledby="method-title">
       <div class="shell">
         <div class="section-heading"><div><p class="kicker">From offline gradients to online selection</p><h2 id="method-title">Action-sensitive ranking.<br>Efficient deployment.</h2></div><p>A frozen VLA provides action-gradient supervision offline. A small MLP learns relative token importance; view-adaptive budgets and spatial redundancy reduction guide inference-time selection.</p></div>
-        <figure class="paper-figure"><a href="assets/images/framework.jpg" data-lightbox aria-label="Enlarge the AGD-Pruner framework"><img src="assets/images/framework.jpg" alt="Three-stage AGD-Pruner framework: offline action-gradient label generation, pairwise token-ranker learning, and gradient-free token selection" width="3505" height="1717" loading="lazy"></a><figcaption>The expensive gradient signal is computed offline. Deployment uses only a forward ranker and token selection, with the VLA backbone frozen.</figcaption></figure>
+        <figure class="paper-figure" id="figure-2">
+          <a href="assets/paper-figures/fig2.png" data-lightbox aria-label="Enlarge Figure 2, the AGD-Pruner framework"><img src="assets/paper-figures/fig2.png" alt="Three stages: offline action-gradient supervision, token-ranker learning, and gradient-free visual token pruning" width="2304" height="1073" loading="lazy"></a>
+          <figcaption><strong>Figure 2.</strong> A frozen VLA supplies offline sensitivity labels from two action objectives. The ranker learns their fused ordering and guides view-adaptive allocation and spatial redundancy reduction at inference.</figcaption>
+        </figure>
         <div class="method-steps">
           <article><p class="kicker">Action-gradient supervision</p><h3>Measure what changes the action</h3><p>Self-Action Sensitivity probes the current policy-output direction. Expert-Residual Sensitivity provides complementary information about alignment with demonstrated actions.</p></article>
           <article><p class="kicker">Ranking distillation</p><h3>Learn the relative order</h3><p>An MLP learns token ordering from offline sensitivity labels. Pairwise ranking matches the Top-K selection used during deployment, without updating the VLA policy.</p></article>
           <article><p class="kicker">Inference-time pruning</p><h3>Keep complementary evidence</h3><p>View-adaptive allocation balances global and wrist observations. Spatial redundancy reduction discourages over-concentrated selections before tokens are physically gathered.</p></article>
         </div>
-        <div class="section-heading validation-heading"><div><p class="kicker">Why action sensitivity?</p><h3>Lower action error before Ranker training</h3></div><p>Under matched token budgets, direct action-gradient selection produces lower action MSE than attention-based criteria. Taylor and exact-removal analyses further support the local sensitivity proxy.</p></div>
-        <figure class="paper-figure"><a href="assets/images/action-consistency.jpg" data-lightbox aria-label="Enlarge the motivation and action-MSE comparison"><img src="assets/images/action-consistency.jpg" alt="Action MSE comparisons across VLA backbones and visualizations of action-sensitive token selections" width="5208" height="1939" loading="lazy"></a><figcaption>Gradient selection evaluates the criterion without a learned Ranker. Distillation makes this decision-aligned signal practical at inference time.</figcaption></figure>
+        <div class="section-heading validation-heading"><div><p class="kicker">Why action sensitivity?</p><h3>Lower action error before ranker training</h3></div><p>Under matched token budgets, direct action-gradient selection gives lower post-pruning action MSE than text attention, action attention, or random selection across all three backbones.</p></div>
+        <figure class="paper-figure" id="figure-1">
+          <a href="assets/paper-figures/fig1.png" data-lightbox aria-label="Enlarge Figure 1, action MSE and retained-token masks"><img src="assets/paper-figures/fig1.png" alt="Action MSE across three VLA backbones and a comparison of global and wrist token masks" width="2304" height="687" loading="lazy"></a>
+          <figcaption><strong>Figure 1.</strong> The top row compares action MSE; the bottom row shows which tokens each method keeps in the global and wrist views at 90% pruning.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -137,17 +143,32 @@
           <div class="benchmark-header"><h3>Real-world Franka</h3><p>12 language-conditioned tasks, 120 rollouts per method, and 70% visual-token pruning. Both policies achieve 105 successful trials.</p></div>
           <div class="table-scroll" tabindex="0" aria-label="Real-robot results"><table class="data-table" id="robot-table"><caption class="sr-only">Real-world Franka evaluation</caption><thead><tr><th scope="col">Method</th><th scope="col">Put Banana</th><th scope="col">Place Bowl</th><th scope="col">Place Cup</th><th scope="col">Clear Set</th><th scope="col">Total</th><th scope="col">Latency (ms)</th><th scope="col">Speedup</th></tr></thead><tbody></tbody></table></div>
           <p class="result-analysis">With the same checkpoint and evaluation settings, both policies achieve <strong>105/120 successful trials</strong>. End-to-end latency falls from <strong>444.6 ms to 329.3 ms</strong>, giving a 1.35&times; speedup on physical hardware.</p>
-          <figure class="paper-figure real-mask-figure"><a href="assets/images/franka-masks.jpg" data-lightbox aria-label="Enlarge real-world Franka retained-token masks"><img src="assets/images/franka-masks.jpg" alt="Global and wrist observations with retained-token masks across real-world Franka manipulation tasks" width="3041" height="2498" loading="lazy"></a><figcaption>Real-robot retained-token masks under aggressive 90% pruning. Quantitative success and latency results above use 70% pruning.</figcaption></figure>
+          <p class="result-analysis"><a href="#figure-5">Figure 5(c)</a> shows the retained-token masks for the Clear green set rollout.</p>
         </div>
 
         <section class="benchmark-block" id="ablations" aria-labelledby="ablations-title">
           <div class="benchmark-header"><h3 id="ablations-title">Supervision and selection ablations</h3><p>OpenVLA-OFT on LIBERO. These experiments separate the contributions of the supervision signal, training objective, and inference-time selector.</p></div>
-          <div class="figure-pair"><figure class="paper-figure"><a href="assets/images/supervision-ablation.jpg" data-lightbox aria-label="Enlarge supervision ablations"><img src="assets/images/supervision-ablation.jpg" alt="Effects of gradient supervision and ranking losses on success rate" width="2876" height="1134" loading="lazy"></a><figcaption>Complementary gradient signals and ranking-based distillation.</figcaption></figure><figure class="paper-figure"><a href="assets/images/sensitivity-validation.jpg" data-lightbox aria-label="Enlarge sensitivity validation"><img src="assets/images/sensitivity-validation.jpg" alt="Taylor rank agreement and importance retention under exact single-token removal" width="3016" height="1079" loading="lazy"></a><figcaption>Local Taylor agreement and exact-removal importance retention.</figcaption></figure></div>
-          <p class="result-analysis">Dual-gradient fusion adds <strong>0.3&ndash;0.5%</strong> over the stronger single signal. At 90% pruning, pairwise ranking reaches <strong>89.3%</strong> success, versus 85.5% with L1 and 82.4% with L2 regression.</p>
-          <p class="result-analysis">Fused scores correlate with directional Taylor scores (Spearman <strong>0.821</strong>). At 70% pruning, fused labels and the Ranker retain <strong>91.3% and 89.8%</strong> of single-token-removal oracle Top-K importance, supporting the local sensitivity proxy.</p>
-          <div class="table-scroll" tabindex="0" aria-label="Selection component ablation"><table class="data-table" id="module-table"><caption class="sr-only">Selection module ablation</caption><thead><tr><th scope="col">Selection</th><th scope="col">30% pruning</th><th scope="col">50% pruning</th><th scope="col">70% pruning</th><th scope="col">90% pruning</th><th scope="col">Extra latency (ms)</th></tr></thead><tbody></tbody></table></div>
-          <p class="table-note">Success rates (%) and selector overhead from the manuscript's original implementation. Component-row overheads and the full-selector total follow the paper's reporting convention.</p>
+          <div class="figure-pair">
+            <figure class="paper-figure" id="figure-3">
+              <a href="assets/paper-figures/fig3.png" data-lightbox aria-label="Enlarge Figure 3, supervision and loss ablations"><img src="assets/paper-figures/fig3.png" alt="Effects of gradient supervision and ranking losses on LIBERO success rate" width="1560" height="616" loading="lazy"></a>
+              <figcaption><strong>Figure 3.</strong> Fusion improves on the stronger single signal by <strong>0.3&ndash;0.5%</strong>. At 90% pruning, pairwise ranking reaches <strong>89.3%</strong>, versus 85.5% for L1 and 82.4% for L2 regression.</figcaption>
+            </figure>
+            <figure class="paper-figure" id="figure-4">
+              <a href="assets/paper-figures/fig4.png" data-lightbox aria-label="Enlarge Figure 4, Taylor agreement and oracle retention"><img src="assets/paper-figures/fig4.png" alt="Spearman rank agreement with directional Taylor scores and oracle Top-K importance retention" width="1560" height="559" loading="lazy"></a>
+              <figcaption><strong>Figure 4.</strong> Fused scores reach a Spearman correlation of <strong>0.821</strong> with directional Taylor scores. At 70% pruning, fused labels and the ranker retain <strong>91.3%</strong> and <strong>89.8%</strong> of oracle Top-K importance, versus 88.7% for directional Taylor.</figcaption>
+            </figure>
+          </div>
+          <div class="table-scroll" tabindex="0" aria-label="Selection component ablation"><table class="data-table" id="module-table"><caption class="sr-only">Selection module ablation</caption><thead><tr><th scope="col">Selection</th><th scope="col">30% pruning</th><th scope="col">50% pruning</th><th scope="col">70% pruning</th><th scope="col">90% pruning</th><th scope="col">Total overhead (ms)</th></tr></thead><tbody></tbody></table></div>
+          <p class="table-note">Success rates (%) and total selector overhead for each configuration, as reported in Table 4.</p>
           <p class="result-analysis">Ranker Top-K supplies most of the gain; view and spatial selection add <strong>0.2&ndash;0.5%</strong>. At 90% pruning, full selection raises success from 88.8% to <strong>89.3%</strong>, with the latency overhead reported above.</p>
+        </section>
+
+        <section class="benchmark-block" aria-labelledby="label-scale-title">
+          <div class="benchmark-header"><h3 id="label-scale-title">Offline label efficiency</h3><p>On LIBERO with OpenVLA-OFT, increasing the label pool from 2K to 10K frames raises success from 87.8% to 89.3% at 90% pruning. Larger pools add little.</p></div>
+          <figure class="paper-figure label-scale-figure" id="figure-6">
+            <a href="assets/paper-figures/fig6.png" data-lightbox aria-label="Enlarge Figure 6, the label-scale trade-off"><img src="assets/paper-figures/fig6.png" alt="Success rates versus ranker training time and label generation time across five label scales" width="1560" height="592" loading="lazy"></a>
+            <figcaption><strong>Figure 6.</strong> The default 10K frames take <strong>38 minutes</strong> for ranker training on one GPU and <strong>104 minutes</strong> for label generation on four GPUs.</figcaption>
+          </figure>
         </section>
       </div>
     </section>

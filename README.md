@@ -40,7 +40,9 @@ AGD-Pruner is a release of **Action-Gradient-Distilled Visual Token Pruning** fo
 
 **Action importance, not just visual saliency.** We use a frozen VLA's action gradients as offline token-importance supervision and distill their ranking into a lightweight MLP. During deployment, the ranker selects action-relevant tokens **without online backpropagation**. View-adaptive allocation and spatial redundancy reduction preserve complementary visual evidence.
 
-<p align="left"><a href="figures/framework.jpg"><img src="figures/framework.jpg" alt="AGD-Pruner framework" width="1160"></a></p>
+<p align="left"><a href="docs/assets/paper-figures/fig2.png"><img src="docs/assets/paper-figures/fig2.png" alt="Figure 2: Offline action-gradient supervision, token-ranker learning, and gradient-free pruning" width="1160"></a></p>
+
+**Figure 2.** A frozen VLA supplies offline sensitivity labels from two action objectives. The ranker learns their fused token ordering and guides view-adaptive allocation and spatial redundancy reduction at inference.
 
 ## Layout
 
@@ -50,7 +52,7 @@ AGD-Pruner/
   pi/                   # official OpenPI code + AGD-Pruner patch
   cogact/               # official CogACT code + AGD-Pruner patch
   agd_core/             # shared clean reference implementation
-  figures/              # framework, masks, and qualitative examples
+  figures/              # additional qualitative examples
   requirements/         # base and optional dependency lists
   scripts/              # environment and release-check scripts
   docs/                 # compact result notes
@@ -361,13 +363,27 @@ The GIF previews below show pruned rollout demos. Click any preview to open the 
   </tr>
 </table>
 
-Qualitative examples are shown as compact previews. Click any image to inspect the full-resolution version.
+## Paper Figures
 
-<p align="left"><a href="figures/openvla_oft_masks.jpg"><img src="figures/openvla_oft_masks.jpg" alt="OpenVLA-OFT masks" width="800"></a></p>
+**Figure 1. Action consistency.** At matched pruning ratios, direct action-gradient selection yields lower action MSE than text attention, action attention, and random selection across all three backbones. The 90% masks show the retained evidence in both global and wrist views.
 
-<p align="left"><a href="figures/pi05_masks.jpg"><img src="figures/pi05_masks.jpg" alt="PI0.5 masks" width="800"></a></p>
+[![Figure 1: Action MSE and retained-token masks](docs/assets/paper-figures/fig1.png)](docs/assets/paper-figures/fig1.png)
 
-<p align="left"><a href="figures/cogact_masks.jpg"><img src="figures/cogact_masks.jpg" alt="CogACT masks" width="800"></a></p>
+**Figure 3. Supervision and loss ablations.** Fusing both gradients improves success over the stronger single signal by 0.3% to 0.5%. At 90% pruning, pairwise ranking reaches **89.3%**, compared with 85.5% for L1 and 82.4% for L2 regression.
+
+[![Figure 3: Gradient supervision and loss-function ablations](docs/assets/paper-figures/fig3.png)](docs/assets/paper-figures/fig3.png)
+
+**Figure 4. Taylor agreement and exact removal.** Fused scores have a Spearman correlation of **0.821** with directional Taylor scores. At 70% pruning, fused labels and the ranker retain **91.3%** and **89.8%** of the oracle Top-K importance from single-token removal, versus 88.7% for directional Taylor.
+
+[![Figure 4: Taylor rank agreement and oracle importance retention](docs/assets/paper-figures/fig4.png)](docs/assets/paper-figures/fig4.png)
+
+**Figure 5. Long-horizon rollouts.** In LIBERO at 90% pruning, the masks shift from object and target context toward gripper contact. The Franka **Clear green set** rollout shows observations and retained-token masks from the external and wrist cameras.
+
+[![Figure 5: LIBERO and Franka retained-token visualizations](docs/assets/paper-figures/fig5.png)](docs/assets/paper-figures/fig5.png)
+
+**Figure 6. Offline label scale.** At 90% pruning, increasing the label pool from 2K to 10K frames raises success from **87.8% to 89.3%**; larger pools add little. The 10K setting takes 38 minutes for ranker training on one GPU and 104 minutes for label generation on four GPUs.
+
+[![Figure 6: Ranker training time and label generation time across label scales](docs/assets/paper-figures/fig6.png)](docs/assets/paper-figures/fig6.png)
 
 ## Backbone-Specific Notes
 
