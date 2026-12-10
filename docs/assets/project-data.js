@@ -7,12 +7,12 @@ window.AGD_PROJECT = {
   "authors": [
     {
       "name": "Xing Lan",
-      "affiliation": [1, 4, 5],
+      "affiliation": [1, 2, 3, 4],
       "corresponding": false
     },
     {
       "name": "Huiming He",
-      "affiliation": 1,
+      "affiliation": [1, 2],
       "corresponding": false
     },
     {
@@ -27,7 +27,7 @@ window.AGD_PROJECT = {
     },
     {
       "name": "Tong Ning",
-      "affiliation": 3,
+      "affiliation": 5,
       "corresponding": false
     },
     {
@@ -42,7 +42,7 @@ window.AGD_PROJECT = {
     },
     {
       "name": "Qinghao Hu",
-      "affiliation": 2,
+      "affiliation": [2, 6],
       "corresponding": true,
       "url": "https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html"
     }
@@ -50,9 +50,10 @@ window.AGD_PROJECT = {
   "affiliations": {
     "1": "School of Computer Science and Engineering, Northeastern University",
     "2": "Institute of Automation, Chinese Academy of Sciences",
-    "3": "Nanjing University of Science and Technology",
+    "3": "State Key Lab. of Novel Software Technology, Nanjing University",
     "4": "Key Laboratory of Symbolic Computation and Knowledge Engineering of Ministry of Education, Jilin University",
-    "5": "State Key Lab. of Novel Software Technology, Nanjing University"
+    "5": "Nanjing University of Science and Technology",
+    "6": "AiRiA"
   },
   "correspondingEmail": "huqinghao2014@ia.ac.cn",
   "libero": [

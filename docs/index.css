@@ -67,6 +67,7 @@ sup { font-size: .68em; line-height: 0; }
 .affiliations { display: grid; gap: 3px; max-width: 920px; margin: 0 auto 10px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 .affiliations sup { color: var(--blue); margin-right: 4px; }
 .correspondence { margin-bottom: 0; font-size: 14px; color: var(--muted); }
+.internship-note { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 24px 0 0; }
 .kicker { margin-bottom: 12px; color: var(--blue); font-size: 13px; font-weight: 750; text-transform: uppercase; }
 .section-heading { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); align-items: end; gap: 70px; margin-bottom: 36px; }

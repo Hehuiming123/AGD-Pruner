@@ -6,19 +6,22 @@
 
 **AAAI 2027** &nbsp; | &nbsp; Accepted on **December 1, 2026**
 
-Xing Lan<sup>1,4,5</sup>, Huiming He<sup>1</sup>, Weifan Guan<sup>2</sup>, Feiliang Ren<sup>1</sup>,<br>
-Tong Ning<sup>3</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)<sup>2,*</sup>
+Xing Lan<sup>1,2,3,4</sup>, Huiming He<sup>1,2</sup>, Weifan Guan<sup>2</sup>, Feiliang Ren<sup>1</sup>,<br>
+Tong Ning<sup>5</sup>, Yuanguo Bi<sup>1</sup>, Peisong Wang<sup>2</sup>, [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)<sup>2,6,*</sup>
 
 <p align="center">
-  <img src="docs/assets/institutions/emblems.png" alt="Emblems of Northeastern University, Institute of Automation (CAS), Nanjing University of Science and Technology, Jilin University, and Nanjing University" width="310">
+  <img src="docs/assets/institutions/emblems-6.png" alt="Emblems of Northeastern University, Institute of Automation (CAS), Nanjing University, Jilin University, Nanjing University of Science and Technology, and AiRiA" width="372">
 </p>
 
 <sup>1</sup> School of Computer Science and Engineering, Northeastern University<br>
 <sup>2</sup> Institute of Automation, Chinese Academy of Sciences<br>
-<sup>3</sup> Nanjing University of Science and Technology<br>
+<sup>3</sup> State Key Lab. of Novel Software Technology, Nanjing University<br>
 <sup>4</sup> Key Laboratory of Symbolic Computation and Knowledge Engineering of Ministry of Education, Jilin University<br>
-<sup>5</sup> State Key Lab. of Novel Software Technology, Nanjing University<br>
+<sup>5</sup> Nanjing University of Science and Technology<br>
+<sup>6</sup> AiRiA<br>
 <sup>*</sup> Corresponding author: [Qinghao Hu](https://ia.cas.cn/rcdw/fyjy/202404/t20240422_7129842.html)
+
+<sub>This work was done during Huiming He&rsquo;s internship at CASIA.</sub>
 
 [![AAAI 2027](https://img.shields.io/badge/AAAI-2027%20Accepted-25734d?style=flat-square)](https://aaai.org/conference/aaai/aaai-27/)
 [![Project Page](https://img.shields.io/badge/Project-Page-2468ba?style=flat-square)](https://hehuiming123.github.io/AGD-Pruner/)
